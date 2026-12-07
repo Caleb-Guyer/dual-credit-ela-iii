@@ -3,6 +3,7 @@ export interface Trail {
   move(direction: number): void;
   interact(): void;
   seek(index: number): void;
+  markFound(index: number): void;
   setPaused(value: boolean): void;
   destroy(): void;
 }
@@ -11,6 +12,7 @@ export function mountWorld(options: {
   scene: Scene;
   clues: Clue[];
   found: number[];
+  deferCollection?: boolean;
   reducedMotion: boolean;
   onDiscover: (index: number) => void;
   onProximity?: (index: number | null) => void;

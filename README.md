@@ -6,9 +6,11 @@ A browser game collection for Dual Credit English Language Arts III. The launch 
 
 ## Into the Wild · Trailhead
 
-[Play the expedition](https://caleb-guyer.github.io/dual-credit-ela-iii/#into-the-wild). Follow Jon Krakauer’s book through **all 18 chapters and the epilogue** as a field investigator. Walk through illustrated landscapes, gather 57 field notes and try each chapter’s hands-on activity. Reassemble timelines, plot routes, frame sketches and sort witness accounts. Connect the evidence on a case board, make an interpretation and finish each chapter with a three-question review. The 57 review questions include feedback and can be retaken. The field journal preserves collected evidence, latest answers and best scores on the current browser.
+[Play the expedition](https://caleb-guyer.github.io/dual-credit-ela-iii/#into-the-wild). Follow Jon Krakauer’s book through all 18 chapters and the epilogue. Walk around Gallien’s pickup, Westerberg’s grain elevator, the river, and Bus 142 in first person. Each chapter opens with the time and place, gives you three objects to investigate, and closes with a narrative transition and three review questions. Turn an object in your hands, compare records, trace a route, and leaf through reconstructed documents. The evidence desk and 19 additional chapter activities are available from the pause menu.
 
-Use A/D or the arrow keys to walk and E to inspect. Touch players can tap the scenery and markers or use the movement buttons. The named field-site buttons also give direct access to every clue. Any chapter can be opened from chapter select. Sound is optional.
+Use WASD to walk, Shift to run, and drag or use the arrow keys to look. Press E to examine an object, M to open the scene map, C to lift the field camera, F to take a photograph, and Esc to pause. Touch controls support movement, camera rotation, examination, and assisted travel. When WebGL is unavailable, the illustrated trail supports the same discoveries and reviews.
+
+Keep a contact print from each chapter in your field journal. Checkpoints, field notes, the latest review, and best scores save in this browser. Existing campaign saves carry over. The soundtrack includes original plucked-string music, environmental sound, and footsteps. The three photographs on the title screen document Paxson Woelber’s 2007 Alaska trip. They are credited and linked under Sources & credits.
 
 **New: [One Night in Concord · Civil Disobedience](https://caleb-guyer.github.io/dual-credit-ela-iii/#concord)**
 

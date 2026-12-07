@@ -9,6 +9,8 @@ const mime = {
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ttf': 'font/ttf',
   '.pdf': 'application/pdf',
   '.mp3': 'audio/mpeg',
 };

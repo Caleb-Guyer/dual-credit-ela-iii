@@ -56,7 +56,7 @@ describe('Into the Wild chapter collection', () => {
 
 describe('expedition save recovery', () => {
   it('starts fresh with missing, unreadable, or incompatible progress', () => {
-    const empty = { current: 1, sound: false, entries: {} };
+    const empty = { current: 1, sound: true, entries: {} };
     for (const value of [null, '', '{', 'null', '42', '{"version":2,"current":17}']) {
       expect(readWildSave(value)).toEqual(empty);
     }
@@ -126,5 +126,26 @@ describe('expedition save recovery', () => {
     expect(save.entries[1]).toEqual(filed);
     expect(save.entries[19]).toEqual(retaking);
     expect(completedCount(save)).toBe(2);
+  });
+  it('resumes a story review without requiring the optional study desk', () => {
+    const entry = {
+      ...blankEntry(),
+      found: [0, 1, 2],
+      storyCut: true,
+      page: 'review',
+      answers: [1],
+      cursor: 1,
+    };
+    const load = (patch: Partial<typeof entry>) =>
+      readWildSave(JSON.stringify({ version: 1, entries: { 1: { ...entry, ...patch } } }))
+        .entries[1];
+    expect(load({})).toMatchObject({
+      page: 'review',
+      cursor: 1,
+      answers: [1],
+      filed: [],
+      theory: null,
+    });
+    expect(load({ found: [0, 1] }).page).toBe('trail');
   });
 });

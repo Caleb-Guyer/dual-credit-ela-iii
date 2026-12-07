@@ -1135,6 +1135,7 @@ export function mountWorld({
   scene = 'road',
   clues = [],
   found = [],
+  deferCollection = false,
   onDiscover = () => {},
   onProximity = () => {},
   reducedMotion = false,
@@ -1197,7 +1198,7 @@ export function mountWorld({
   function discover(i) {
     if (i === null || !Number.isInteger(i) || i < 0 || i >= clues.length) return;
     clearInput();
-    foundSet.add(i);
+    if (!deferCollection) foundSet.add(i);
     paint();
     onDiscover(i);
   }
@@ -1359,6 +1360,12 @@ export function mountWorld({
     move,
     interact,
     seek,
+    markFound(i) {
+      if (!disposed && Number.isInteger(i) && i >= 0 && i < clues.length) {
+        foundSet.add(i);
+        paint();
+      }
+    },
     setPaused,
     destroy() {
       if (disposed) return;

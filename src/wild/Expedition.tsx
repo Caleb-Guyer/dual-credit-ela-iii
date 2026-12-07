@@ -1,29 +1,21 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
   CircleCheck,
-  Compass,
   Flag,
-  Footprints,
   Layers3,
   MapPin,
   Mountain,
-  NotebookPen,
-  ScanLine,
   Search,
   X,
 } from 'lucide-react';
-import { Dialog } from '../components/Common';
 import { chapterLabel, type Chapter, type Question } from './types';
 import type { Entry } from './save';
-import { mountWorld, type Trail } from './world.js';
 import type { FieldAudio } from './audio';
-import FieldActivity, { activityTitle } from './FieldActivity';
-
+import FieldSession from './FieldSession';
+import { chapterCut } from './encounters';
 type Props = {
   ch: Chapter;
   entry: Entry;
@@ -33,201 +25,11 @@ type Props = {
   allDone: boolean;
   atlas: () => void;
   menu: () => void;
+  audible: boolean;
+  toggleSound: () => void;
+  journal: () => void;
 };
 const fileOrder = (number: number) => (number % 2 ? [1, 2, 0] : [2, 0, 1]);
-
-function TrailScene({
-  ch,
-  entry,
-  update,
-  sound,
-}: Pick<Props, 'ch' | 'entry' | 'update' | 'sound'>) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const world = useRef<Trail | null>(null);
-  const [near, setNear] = useState<number | null>(null);
-  const [opened, setOpened] = useState<number | null>(null);
-  const [activity, setActivity] = useState(false);
-  const callback = useRef((i: number) => {});
-  callback.current = (i) => {
-    if (!entry.found.includes(i)) {
-      update({ found: [...entry.found, i] });
-      sound.cue('find');
-    }
-    world.current?.setPaused(true);
-    setOpened(i);
-  };
-  const initial = useRef(entry.found);
-  useLayoutEffect(() => {
-    if (!canvas.current) return;
-    const game = mountWorld({
-      canvas: canvas.current,
-      scene: ch.scene,
-      clues: ch.clues,
-      found: [...initial.current],
-      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-      onDiscover: (i) => callback.current(i),
-      onProximity: setNear,
-    });
-    world.current = game;
-    return () => {
-      game.destroy();
-      world.current = null;
-    };
-  }, [ch]);
-  function closeNote() {
-    setOpened(null);
-    world.current?.setPaused(false);
-  }
-  const closeLabel = entry.found.length === 3 ? 'Open evidence board' : 'Return to trail';
-  return (
-    <>
-      <div className="wild-scene">
-        <canvas
-          ref={canvas}
-          aria-label={
-            'Explore ' +
-            ch.place +
-            '. Use left and right to walk and E to inspect. Each site is also available below.'
-          }
-          tabIndex={0}
-        />
-        <div className="wild-location">
-          <MapPin size={15} />
-          {ch.place}
-        </div>
-        <div className="wild-world-controls">
-          <div className="wild-dpad">
-            {[-1, 1].map((d) => (
-              <button
-                key={d}
-                aria-label={d < 0 ? 'Walk left' : 'Walk right'}
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  world.current?.move(d);
-                }}
-                onPointerUp={() => world.current?.move(0)}
-                onLostPointerCapture={() => world.current?.move(0)}
-                onPointerCancel={() => world.current?.move(0)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    world.current?.move(d);
-                  }
-                }}
-                onKeyUp={() => world.current?.move(0)}
-                onBlur={() => world.current?.move(0)}
-              >
-                {d < 0 ? <ChevronLeft /> : <ChevronRight />}
-              </button>
-            ))}
-          </div>
-          <button
-            className="wild-inspect"
-            disabled={near === null}
-            onClick={() => world.current?.interact()}
-          >
-            <ScanLine size={18} />
-            {near === null ? 'Inspect' : ch.clues[near]?.name}
-          </button>
-        </div>
-      </div>
-      <div className="wild-field-mission">
-        <div>
-          <span className="wild-label">
-            <Compass size={15} />
-            Field activity
-          </span>
-          <h3>{activityTitle(ch.number)}</h3>
-        </div>
-        <button
-          className="wild-secondary"
-          onClick={() => {
-            world.current?.setPaused(true);
-            setActivity(true);
-          }}
-        >
-          {entry.activity ? 'Replay activity' : 'Play activity'}
-        </button>
-      </div>
-      <div className="wild-trail-dock">
-        <div className="wild-dock-title">
-          <span className="wild-label">
-            <Footprints size={15} /> Field sites
-          </span>
-          <strong>{entry.found.length} / 3 visited</strong>
-        </div>
-        <p>
-          Walk with A/D or the arrow keys. Press E by a marker to inspect it, or visit a site below.
-        </p>
-        <div className="wild-sites">
-          {ch.clues.map((c, i) => (
-            <button
-              key={c.name}
-              onClick={() => {
-                world.current?.seek(i);
-                world.current?.interact();
-              }}
-            >
-              {entry.found.includes(i) ? <CircleCheck size={19} /> : <MapPin size={19} />}
-              <span>{c.name}</span>
-              <ChevronRight size={16} />
-            </button>
-          ))}
-        </div>
-        {entry.found.length === 3 && (
-          <button className="wild-primary" onClick={() => update({ page: 'board' })}>
-            <Layers3 size={17} />
-            Open evidence board
-          </button>
-        )}
-      </div>
-      {activity && (
-        <Dialog
-          title="Field activity"
-          wide
-          className="wild-dialog"
-          onClose={() => {
-            world.current?.setPaused(false);
-            setActivity(false);
-          }}
-        >
-          <FieldActivity
-            chapter={ch}
-            onComplete={() => {
-              update({ activity: true });
-              sound.cue('file');
-            }}
-            onClose={() => {
-              world.current?.setPaused(false);
-              setActivity(false);
-            }}
-          />
-        </Dialog>
-      )}
-      {opened !== null && (
-        <Dialog title={ch.clues[opened].name} className="wild-dialog" onClose={closeNote}>
-          <div className="wild-label">
-            <NotebookPen size={16} />
-            Field note {String(opened + 1).padStart(2, '0')} / 03
-          </div>
-          <p>{ch.clues[opened].text}</p>
-          <div className="wild-note-line">
-            <Check size={15} /> Recorded in your field journal
-          </div>
-          <button
-            className="wild-primary"
-            onClick={() => {
-              closeNote();
-              if (entry.found.length === 3) update({ page: 'board' });
-            }}
-          >
-            {closeLabel}
-          </button>
-        </Dialog>
-      )}
-    </>
-  );
-}
 
 function Board({ ch, entry, update, sound }: Pick<Props, 'ch' | 'entry' | 'update' | 'sound'>) {
   const order = fileOrder(ch.number);
@@ -350,19 +152,25 @@ export default function Expedition({
   allDone,
   atlas,
   menu,
+  audible,
+  toggleSound,
+  journal,
 }: Props) {
   const h = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     h.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }, [ch.number, entry.page, entry.cursor]);
-  const stage = ['trail', 'board', 'theory', 'review', 'result'].indexOf(entry.page);
+  if (entry.page === 'trail')
+    return (
+      <FieldSession {...{ ch, entry, update, sound, audible, toggleSound, menu, atlas, journal }} />
+    );
   const result = entry.answers.filter((a, i) => a === ch.questions[i].answer).length;
   return (
     <div className="wild-expedition wild-wrap">
       <div className="wild-playtop">
         <button className="wild-back" onClick={menu}>
-          <ArrowLeft size={16} /> Basecamp
+          <ArrowLeft size={16} /> Title screen
         </button>
         <span className="wild-label">
           {chapterLabel(ch.number)} · {ch.time}
@@ -373,31 +181,15 @@ export default function Expedition({
           <h1 ref={h} tabIndex={-1}>
             {ch.title}
           </h1>
-          <p>{ch.intro}</p>
-        </div>
-        <div
-          className="wild-stages"
-          aria-label={
-            'Current stage: ' + ['Explore', 'Connect', 'Interpret', 'Review', 'Filed'][stage]
-          }
-        >
-          {[
-            ['Explore', Compass],
-            ['Connect', Layers3],
-            ['Interpret', Search],
-            ['Review', BookOpen],
-          ].map(([name, icon], i) => {
-            const Icon = icon as typeof BookOpen;
-            return (
-              <span key={String(name)} className={stage === i ? 'active' : stage > i ? 'done' : ''}>
-                {stage > i ? <Check size={16} /> : <Icon size={16} />}
-                <small>{String(name)}</small>
-              </span>
-            );
-          })}
+          <p>
+            {entry.page === 'result'
+              ? chapterCut(ch.number)
+              : entry.page === 'review'
+                ? 'Review the chapter while the details are fresh.'
+                : ch.intro}
+          </p>
         </div>
       </header>
-      {entry.page === 'trail' && <TrailScene key={ch.number} {...{ ch, entry, update, sound }} />}
       {entry.page === 'board' && <Board {...{ ch, entry, update, sound }} />}
       {entry.page === 'theory' && (
         <ChoiceCard

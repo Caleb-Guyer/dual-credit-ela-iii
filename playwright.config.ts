@@ -19,7 +19,23 @@ export default defineConfig({
   projects: [
     {
       name: 'standard',
-      testIgnore: ['**/douglass-next.spec.ts', '**/douglass-final.spec.ts', '**/concord.spec.ts'],
+      testIgnore: [
+        '**/douglass-next.spec.ts',
+        '**/douglass-final.spec.ts',
+        '**/concord.spec.ts',
+        '**/wild.spec.ts',
+      ],
+    },
+    {
+      name: 'wild',
+      testMatch: '**/wild.spec.ts',
+      use: {
+        channel: process.platform === 'win32' ? 'msedge' : 'chromium',
+        launchOptions:
+          process.env.CI || process.env.PLAYWRIGHT_SOFTWARE_GPU
+            ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }
+            : {},
+      },
     },
     {
       name: 'concord',

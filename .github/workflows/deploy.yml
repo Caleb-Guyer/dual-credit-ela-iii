@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [standard, 3d, final3d, concord]
+        project: [standard, 3d, final3d, concord, wild]
     permissions:
       contents: read
       pages: read
@@ -36,7 +36,7 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.project == 'standard' && '--only-shell' || '--no-shell' }} chromium
       - run: npm run test:e2e -- --project=${{ matrix.project }} --max-failures=1
       - name: Save expedition previews
-        if: success() && matrix.project == 'standard'
+        if: always() && matrix.project == 'wild'
         uses: actions/upload-artifact@v4
         with:
           name: into-the-wild-previews

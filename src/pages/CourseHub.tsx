@@ -18,7 +18,7 @@ export function StoryArt({
     return (
       <img
         className="course-art"
-        src={import.meta.env.BASE_URL + 'wild/stampede.webp'}
+        src={import.meta.env.BASE_URL + 'wild/archive-range.webp'}
         alt=""
         loading="lazy"
       />
@@ -180,7 +180,7 @@ export default function CourseHub() {
       eyebrow: 'Jon Krakauer · Narrative nonfiction',
       name: 'Into the Wild',
       subtitle: 'Trailhead',
-      genre: 'Exploration + evidence puzzles',
+      genre: 'First-person documentary adventure',
       detail: '18 chapters + epilogue',
       completed: completedCount(readWildSave()),
       total: 19,
