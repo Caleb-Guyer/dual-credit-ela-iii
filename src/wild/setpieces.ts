@@ -3,7 +3,7 @@ import { Workshop } from './modelcraft';
 import { bus, datsun, pickup, tent, travelTrailer } from './period-models';
 import { burro, dog, grain, leanTo, scope } from './places';
 import type { Chapter } from './types';
-export { createSetpiece, updateSetpiece } from './places';
+export { createSetpiece, updateSetpiece, createGroundShadows } from './places';
 
 const ink = '#49564c',
   paper = '#dfd4b8',

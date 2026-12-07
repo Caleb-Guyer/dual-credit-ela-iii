@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { Chapter } from './types';
+import { spruceGeometry, spruceNeedles } from './trail-spruce';
 
 type Biome = 'taiga' | 'alpine' | 'prairie' | 'desert' | 'canyon' | 'suburb' | 'shore';
 type Weather = 'spring' | 'dusk' | 'gold' | 'clear' | 'cloud' | 'rain' | 'frost';
@@ -48,8 +49,8 @@ function noise(x: number, z: number, seed: number) {
   );
 }
 const palettes: Record<Weather, [string, string, string, string, string]> = {
-  spring: ['#477b99', '#e3d9b8', '#fff0c8', '#afafa6', '#ffe9c2'],
-  cloud: ['#536571', '#cbd3c9', '#f1eed8', '#a5b5b0', '#eee9cf'],
+  spring: ['#497fa4', '#dbe7e7', '#fff0d1', '#adbec4', '#ffe5ba'],
+  cloud: ['#596f86', '#d8ddd7', '#f8ebd4', '#acbbc1', '#fff2da'],
   dusk: ['#526884', '#e9af83', '#ffeea8', '#9f9b95', '#ffce94'],
   gold: ['#68929a', '#f1ce96', '#ffeabd', '#b9b19a', '#ffdb9f'],
   clear: ['#3e819e', '#e1dac1', '#ffedbd', '#b2b3a5', '#fff0c8'],
@@ -57,7 +58,7 @@ const palettes: Record<Weather, [string, string, string, string, string]> = {
   frost: ['#678ba5', '#e4e7db', '#fff4d7', '#bac7c8', '#fff4d9'],
 };
 const groundColors: Record<Biome, [string, string, string]> = {
-  taiga: ['#6b7151', '#8b7357', '#a09b80'],
+  taiga: ['#727b59', '#9f8266', '#b2a383'],
   alpine: ['#a1a6a5', '#b7bfc0', '#ebe7d6'],
   prairie: ['#929154', '#997953', '#c9ac72'],
   desert: ['#bf976c', '#b48c66', '#d1b384'],
@@ -102,11 +103,13 @@ function addSky(
       float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
       void main(){
         vec3 d=normalize(ray); float h=max(d.y,0.); float toward=max(dot(d,sun),0.);
-        vec3 sky=mix(horizon,zen,smoothstep(-.025,.74,h));
-        vec2 p=vec2(d.x,d.z)/max(.09,h+.10)*2.2+vec2(drift+seed,seed);
-        float cloud=.52*noise2(p)+.28*noise2(p*2.1+3.2)+.14*noise2(p*4.3-1.5)+.06*noise2(p*8.8);
-        float mask=smoothstep(.73-cover*.48,.83-cover*.3,cloud)*smoothstep(-.03,.12,h);
-        sky=mix(sky,mix(mix(horizon,zen,.38),glow,smoothstep(.48,.8,cloud)*.65),mask*.87);
+        vec3 sky=mix(horizon,zen,pow(smoothstep(-.04,.83,h),.57));
+        vec2 p=vec2(d.x*.72,d.z*1.35)/max(.075,h+.095)*2.05+vec2(drift+seed,seed);
+        vec2 warp=vec2(noise2(p*1.3),noise2(p*.83+1.5));
+        float cloud=.49*noise2(p)+.27*noise2(p*2.21+warp*1.4)+.15*noise2(p*4.55+warp*2.)+.09*noise2(p*10.2+warp);
+        float mask=smoothstep(.76-cover*.43,.85-cover*.38,cloud)*smoothstep(.005,.14,h);
+        float rim=smoothstep(.53,.77,cloud+.10*noise2(p*6.1+warp));
+        sky=mix(sky,mix(mix(horizon,zen,.54),glow,rim*.85),mask*.83);
         sky+=glow*(pow(toward,18.)*.08+pow(toward,180.)*.14);
         sky=mix(sky,glow*.94+.06,smoothstep(.99969,.99988,toward)*(1.-mask*.65));
         gl_FragColor=vec4(sky,1.);
@@ -127,14 +130,14 @@ function horizon(scene: T.Scene, biome: Biome, seed: number) {
     dry = biome === 'canyon' || biome === 'desert';
   for (let layer = 0; layer < 2; layer++) {
     const radius = layer === 0 ? 174 : 111,
-      n = 200,
-      rows = 13;
+      n = 288,
+      rows = 19;
     const vertex: number[] = [],
       color: number[] = [],
       indices: number[] = [];
     const offset = rand() * 5;
-    const base = new T.Color(high ? '#6a7e81' : dry ? '#9e7564' : '#7b8974');
-    const ridge = new T.Color(high ? '#b9c7c2' : dry ? '#c79977' : '#a4ad88');
+    const base = new T.Color(high ? '#576d7b' : dry ? '#966d67' : '#718272');
+    const ridge = new T.Color(high ? '#b5c8d0' : dry ? '#d4a279' : '#a4ad88');
     const snow = new T.Color('#e3e6dc'),
       tint = new T.Color();
     for (let row = 0; row <= rows; row++) {
@@ -148,7 +151,9 @@ function horizon(scene: T.Scene, biome: Biome, seed: number) {
           Math.abs(Math.sin(a * 4 + offset)) * 0.58 -
           0.17 * Math.abs(Math.sin(a * 11 + offset));
         const crags = noise(dx * 19 + 8, dz * 19 + 7, seed);
-        const highPoint = (biome === 'alpine' ? 86 : 61) * peakProfile + (crags - 0.49) * 14;
+        const serration = noise(dx * 55, dz * 55, seed + 91) - 0.5;
+        const highPoint =
+          (biome === 'alpine' ? 67 : 61) * peakProfile + (crags - 0.49) * 17 + serration * 5;
         const summit = high
           ? highPoint
           : dry
@@ -165,13 +170,14 @@ function horizon(scene: T.Scene, biome: Biome, seed: number) {
           Math.pow(u, dry && biome === 'canyon' ? 0.47 : 1.18) * summit * f +
           (crease - 0.5) * u * (1 - u) * 15;
         vertex.push(dx * r, elevation, dz * r);
-        tint.copy(base).lerp(ridge, T.MathUtils.clamp(u * 0.56 + crease * 0.42, 0, 1));
+        tint.copy(base).lerp(ridge, T.MathUtils.clamp(u * 0.5 + crease * 0.54, 0, 1));
         if (high && layer === 0)
           tint.lerp(
             snow,
             ramp(0.56, 0.96, u + (crease - 0.5) * 0.69 + (peakProfile - 0.66) * 0.48) * 0.96,
           );
-        if (dry) tint.multiplyScalar(0.88 + 0.18 * Math.sin(elevation * 1.85 + dx * 0.8));
+        if (dry) tint.multiplyScalar(0.94 + 0.17 * Math.sin(elevation * 1.26 + dx * 2.1));
+        if (high) tint.multiplyScalar(0.85 + crease * 0.28 + serration * 0.17);
         color.push(tint.r, tint.g, tint.b);
         if (i < n && row < rows) {
           const k = row * (n + 1) + i;
@@ -193,24 +199,57 @@ function horizon(scene: T.Scene, biome: Biome, seed: number) {
 }
 
 function dirtTexture(rand: () => number, biome: Biome) {
-  const size = 128,
+  const size = 256,
     data = new Uint8Array(size * size * 4);
+  const ice = biome === 'alpine',
+    sand = biome === 'desert' || biome === 'shore' || biome === 'canyon';
   for (let z = 0; z < size; z++)
     for (let x = 0; x < size; x++) {
       const i = (z * size + x) * 4,
-        grain = rand(),
-        sand = biome === 'desert' || biome === 'shore';
-      const speck = grain > 0.97 ? 36 : grain < 0.05 ? -22 : 0;
+        a = (x / size) * Math.PI * 2,
+        b = (z / size) * Math.PI * 2;
+      const wash = Math.sin(a * 2 + 2.1 * Math.sin(b)) * Math.cos(b * 3 + Math.sin(a * 4));
+      const ripple = Math.sin(a * 5 + b * 10 + Math.sin(a * 3) * 1.5);
       const value =
-        207 + (rand() - 0.5) * (sand ? 22 : 39) + speck + Math.sin(x * 0.29 + z * 0.24) * 4;
+        (ice ? 241 : 225) +
+        wash * (ice ? 4 : 9) +
+        ripple * (sand || ice ? 6 : 2) +
+        (rand() - 0.5) * (ice ? 8 : 25);
       data[i] = data[i + 1] = data[i + 2] = Math.min(255, value);
       data[i + 3] = 255;
     }
+  if (!ice) {
+    // Small gravel has a lit rim and an earth-darkened edge. Wrap the stones across the tile seam.
+    for (let n = 0; n < (sand ? 160 : 590); n++) {
+      const cx = rand() * size,
+        cz = rand() * size,
+        r = 0.7 + rand() ** 2 * 3.1;
+      const stretch = 0.45 + rand() * 0.55,
+        angle = rand() * Math.PI,
+        ca = Math.cos(angle),
+        sa = Math.sin(angle);
+      const stone = 173 + rand() * 68;
+      for (let dz = -Math.ceil(r); dz <= r; dz++)
+        for (let dx = -Math.ceil(r); dx <= r; dx++) {
+          const u = (dx * ca + dz * sa) / r,
+            v = (dz * ca - dx * sa) / (r * stretch);
+          if (u * u + v * v > 1) continue;
+          const p =
+            (((Math.floor(cz + dz) + size) % size) * size + ((Math.floor(cx + dx) + size) % size)) *
+            4;
+          const value = Math.min(255, stone + u * 14 - v * 18);
+          data[p] = value;
+          data[p + 1] = value;
+          data[p + 2] = value - 3;
+        }
+    }
+  }
   const tex = new T.DataTexture(data, size, size);
   tex.wrapS = tex.wrapT = T.RepeatWrapping;
   tex.colorSpace = T.SRGBColorSpace;
   tex.magFilter = T.LinearFilter;
   tex.minFilter = T.LinearMipmapLinearFilter;
+  tex.anisotropy = 4;
   tex.generateMipmaps = true;
   tex.needsUpdate = true;
   return tex;
@@ -259,8 +298,9 @@ function surface(
   const colors: number[] = [];
   const [moss, trail, highlights] = groundColors[biome].map((v) => new T.Color(v));
   const asphalt = chapter.number === 12 || chapter.number === 10;
+  const wheelTracks = !asphalt && (chapter.scene === 'road' || chapter.number === 1);
   if (asphalt) trail.set('#646968');
-  const snow = new T.Color('#d8ddcb'),
+  const snow = new T.Color(biome === 'alpine' ? '#edf3f2' : '#e1e6dd'),
     c = new T.Color();
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i),
@@ -271,14 +311,17 @@ function surface(
     const width = chapter.scene === 'road' || chapter.scene === 'town' ? 3.6 : 1.45;
     const path = 1 - ramp(width - 0.5, width + 0.8, d + (patch - 0.5) * 1.25);
     pos.setY(i, ground(x, z));
-    uv.setXY(i, x / 3, z / 3);
+    uv.setXY(i, x / 2.5, z / 2.5);
     c.copy(moss)
       .lerp(highlights, Math.max(0, big - 0.27) * 0.71)
       .lerp(trail, path);
     if (biome === 'taiga' && weather === 'spring')
       c.lerp(snow, ramp(0.52, 0.75, big * 0.61 + patch * 0.39) * (1 - path) * 0.93);
-    if (biome === 'alpine') c.lerp(snow, 0.33 + patch * 0.55);
-    c.multiplyScalar(0.84 + 0.24 * patch + 0.13 * big);
+    if (biome === 'alpine') c.lerp(snow, 0.54 + patch * 0.42);
+    const rut = wheelTracks
+      ? (1 - ramp(0.12, 0.77, Math.abs(d - 1.27 + (patch - 0.5) * 0.28))) * path
+      : 0;
+    c.multiplyScalar(0.86 + 0.26 * patch + 0.14 * big - 0.23 * rut);
     colors.push(c.r, c.g, c.b);
   }
   geom.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
@@ -380,8 +423,8 @@ function cluster(
   scene.add(group);
 }
 
-// A botanical plate painted into a cutout. A complete tree costs three crossed quads.
-function treePlate(kind: 'spruce' | 'birch' | 'scrub', variant: number, fall: boolean) {
+// Deciduous crowns and desert brush use three intersecting leaf studies.
+function treePlate(kind: 'birch' | 'scrub', variant: number, fall: boolean) {
   const c = document.createElement('canvas');
   c.width = 160;
   c.height = 320;
@@ -404,36 +447,7 @@ function treePlate(kind: 'spruce' | 'birch' | 'scrub', variant: number, fall: bo
   const trove = fall
     ? ['#898345', '#a19a4b', '#bda758', '#6c743e']
     : ['#48604b', '#65805a', '#799063', '#536d4f'];
-  if (kind === 'spruce') {
-    const top = 8,
-      base = 310;
-    line(81, base, 77, top, 3, '#625d44');
-    line(79, base, 80, 150, 5, '#675d47');
-    for (let j = 0; j < 42; j++) {
-      const t = j / 41,
-        y = top + 14 + t * 253;
-      const breadth = (5 + 58 * Math.pow(t, 0.76)) * (0.78 + rand() * 0.26);
-      for (const side of [-1, 1]) {
-        const end = 80 + side * breadth * (0.8 + 0.23 * rand()),
-          ey = y + 5 + 14 * t;
-        line(80, y - 4, end, ey, 1 + t * 1.4, '#4d5241');
-        for (let k = 0; k < 23; k++) {
-          const s = k / 23,
-            x = T.MathUtils.lerp(80, end, s),
-            yy = T.MathUtils.lerp(y - 7, ey, s);
-          const width = (2.1 + 5 * t) * (1 - s * 0.58),
-            length = (10 + 14 * t) * (1 - s * 0.46) * (0.65 + rand() * 0.55);
-          ctx.fillStyle = ['#3b5548', '#496556', '#54735f', '#657e66'][(j + k + variant) % 4];
-          ctx.beginPath();
-          ctx.moveTo(x, yy - 2);
-          ctx.lineTo(x + side * (2 + rand() * 4), yy + length);
-          ctx.lineTo(x - side * width, yy + length * 0.3);
-          ctx.fill();
-          if (k % 2 === 0) line(x, yy, x + side * 2, yy + length * 0.62, 0.8, '#84917a');
-        }
-      }
-    }
-  } else {
+  {
     const short = kind === 'scrub',
       forks = short ? 7 : 4,
       bark = short ? '#695b43' : '#b8b2a0';
@@ -524,22 +538,16 @@ function greenery(
     material.customProgramCacheKey = () => 'wild-breeze-' + amount;
     return material;
   }
-  for (let variant = 0; variant < 4; variant++) {
-    const kind =
-      dry || barren
-        ? 'scrub'
-        : variant === 3 || biome === 'suburb' || biome === 'shore'
-          ? 'birch'
-          : 'spruce';
-    const texture = treePlate(kind, variant, weather === 'gold' && kind !== 'spruce');
-    const material = new T.MeshBasicMaterial({
-      map: texture,
-      side: T.DoubleSide,
-      alphaTest: 0.32,
-      toneMapped: false,
-    });
-    const samples: Parameters<typeof cluster>[3] = [];
-    const max = barren ? 24 : dry ? 170 : settled ? 145 : 310;
+  for (let variant = 0; variant < (barren ? 0 : 4); variant++) {
+    const kind = dry
+      ? 'scrub'
+      : variant === 3 || biome === 'suburb' || biome === 'shore'
+        ? 'birch'
+        : 'spruce';
+    const plantRandom = trailRandom(number * 33 + variant * 17 + 2763);
+    const samples: Parameters<typeof cluster>[3] = [],
+      farSamples: Parameters<typeof cluster>[3] = [];
+    const max = dry ? 150 : settled ? 110 : kind === 'spruce' ? 142 : 130;
     for (let i = 0; i < max; i++) {
       const x = (rand() - 0.5) * 139,
         z = (rand() - 0.5) * 139;
@@ -547,24 +555,34 @@ function greenery(
       if (Math.abs(x) < 15 && z > -28 && z < 18) continue;
       if (settled && Math.abs(x) < 23 && z > -39 && z < 23) continue;
       const distant = Math.hypot(x, z) > 41;
-      const s = barren
-        ? 0.4 + rand() * 0.65
-        : dry
-          ? 0.65 + rand() * 1.7
-          : settled
-            ? 5.5 + rand() * 6
-            : 3.7 + rand() * 9;
-      const sunSide = x < 0 ? 0.9 : 1.04,
-        shade = (0.79 + rand() * 0.33) * sunSide;
-      let color = new T.Color(shade, shade, shade);
-      if (distant) color.lerp(new T.Color('#b4c0b4'), 0.18);
-      samples.push({
+      // An opening between two uneven stands frames the far ridge from the starting trail.
+      if (
+        !dry &&
+        !settled &&
+        z < -26 &&
+        Math.abs(x + 1 + z * 0.07) < 8 - z * 0.047 &&
+        rand() < 0.86
+      )
+        continue;
+      const s = dry
+        ? 0.65 + rand() * 1.7
+        : settled
+          ? 5.5 + rand() * 6
+          : 2.4 + Math.pow(rand(), 1.27) * (kind === 'spruce' ? 13.7 : 9.9);
+      const shade = 0.8 + rand() * 0.35;
+      const color = new T.Color(
+        shade * (0.96 + rand() * 0.11),
+        shade,
+        shade * (0.93 + rand() * 0.15),
+      );
+      const spread = s * (0.79 + rand() * 0.42);
+      (distant && kind === 'spruce' ? farSamples : samples).push({
         x,
         y: ground(x, z) - 0.08,
         z,
-        sx: s * (0.82 + rand() * 0.28),
+        sx: spread,
         sy: s,
-        sz: s,
+        sz: spread,
         yaw: rand() * Math.PI,
         tint: color,
       });
@@ -588,13 +606,34 @@ function greenery(
         });
         blockers.push({ x, z, rx: 0.33, rz: 0.33 });
       }
-    cluster(
-      scene,
-      crossedPlates(kind === 'spruce' ? 0.52 : kind === 'scrub' ? 1.2 : 0.73),
-      sway(material, kind === 'spruce' ? 0.006 : 0.014),
-      samples,
-      false,
-    );
+    if (kind === 'spruce') {
+      const map = spruceNeedles(plantRandom);
+      for (const [isFar, group] of [
+        [false, samples],
+        [true, farSamples],
+      ] as const) {
+        const leaves = new T.MeshLambertMaterial({
+          map,
+          vertexColors: true,
+          side: T.DoubleSide,
+          alphaTest: isFar ? 0.13 : 0.24,
+        });
+        cluster(
+          scene,
+          spruceGeometry(variant, plantRandom, isFar),
+          sway(leaves, 0.006),
+          group,
+          !isFar,
+        );
+      }
+    } else {
+      const material = new T.MeshBasicMaterial({
+        map: treePlate(kind, variant, weather === 'gold'),
+        side: T.DoubleSide,
+        alphaTest: 0.34,
+      });
+      cluster(scene, crossedPlates(kind === 'scrub' ? 1.2 : 0.73), sway(material, 0.014), samples);
+    }
   }
   // Individual blades in a tuft share a mesh, and thousands of tufts share one draw.
   const vertices: number[] = [],
@@ -616,14 +655,13 @@ function greenery(
   blades.computeVertexNormals();
   const tufts: Parameters<typeof cluster>[3] = [],
     rocks: Parameters<typeof cluster>[3] = [];
-  for (let i = 0; i < 4200; i++) {
+  for (let i = 0; i < (barren ? 0 : 4200); i++) {
     const x = (rand() - 0.5) * 67,
       z = (rand() - 0.5) * 77;
     if (x < waterEdge(z) + 0.25) continue;
     const d = Math.abs(x - pathCenter(z, number)),
       scale = 0.5 + rand() * 1.1;
     if (d < 2.1 && rand() > 0.012) continue;
-    if (barren && rand() > 0.08) continue;
     if ((biome === 'prairie' || biome === 'suburb') && Math.abs(x) < 13 && rand() > 0.33) continue;
     if (dry && rand() > 0.36) continue;
     tufts.push({
@@ -648,7 +686,7 @@ function greenery(
       s = (0.05 + rand() ** 3 * 0.8) * (barren ? 1.65 : 1);
     if (Math.abs(x) < 3.2 && s > 0.14) continue;
     if (Math.abs(x) < 12 && z > -25 && z < 15 && s > 0.65) continue;
-    const tint = new T.Color(dry ? '#a4896b' : barren ? '#89918e' : '#7f8273').multiplyScalar(
+    const tint = new T.Color(dry ? '#a4896b' : barren ? '#637177' : '#7f8273').multiplyScalar(
       0.77 + rand() * 0.44,
     );
     rocks.push({
@@ -690,35 +728,55 @@ function exposedRock(
   const points: number[] = [],
     shades: number[] = [],
     triangles: number[] = [];
-  const n = kind === 'mesa' ? 13 : 10,
-    levels = kind === 'mesa' ? 11 : 8;
-  const radial = Array.from({ length: n }, () => 0.72 + rand() * 0.36);
-  const cap = Array.from({ length: n }, () => rand() * 0.06);
-  const shadow = new T.Color(kind === 'mesa' ? '#976e56' : kind === 'ice' ? '#749fa8' : '#586e79');
-  const bright = new T.Color(kind === 'mesa' ? '#c69c75' : kind === 'ice' ? '#dce6dc' : '#c1cfcb');
-  const color = new T.Color();
+  const granite = kind === 'granite',
+    mesa = kind === 'mesa';
+  const n = granite ? 88 : mesa ? 58 : 20,
+    levels = granite ? 46 : mesa ? 29 : 12;
+  const seed = Math.floor(rand() * 100000),
+    phase = rand() * 5;
+  const shadow = new T.Color(mesa ? '#946650' : granite ? '#4f606c' : '#669baa');
+  const bright = new T.Color(mesa ? '#d8a474' : granite ? '#a2a8aa' : '#e7eee8');
+  const snow = new T.Color('#edf5f2'),
+    sandstone = new T.Color('#e5bd91'),
+    color = new T.Color();
   for (let j = 0; j <= levels; j++) {
     const u = j / levels;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2;
-      const scale =
-        kind === 'mesa'
-          ? (1 - 0.27 * Math.pow(u, 0.5)) * (j === levels ? 0.81 : 1)
-          : kind === 'ice'
-            ? (1 - 0.55 * u) * (1 - 0.15 * u)
-            : 1 - Math.pow(u, 1.18) * 0.95;
-      const wobble = (rand() - 0.5) * (1 - u * 0.35) * 0.105;
-      const px = Math.cos(a) * (scale + wobble) * radial[i] * w,
-        pz = Math.sin(a) * (scale + wobble) * radial[i] * depth;
+      const ca = Math.cos(a),
+        sa = Math.sin(a);
+      const joint = noise(ca * 7 + u * 1.4, sa * 7 + u * 0.7, seed);
+      const grain = noise(ca * 18 + u * 9, sa * 18 - u * 13, seed + 72);
+      const column = Math.abs(Math.sin(a * 8 + phase + joint * 1.7 + u));
+      const bedding = u * 47 + ca * 0.7 + sa * 0.5;
+      const ledge = Math.sin(bedding) * 0.019 + Math.cos(bedding * 0.45) * 0.024;
+      const scale = mesa
+        ? 1.04 - 0.22 * u - Math.min(0.14, u * 0.7) + ledge
+        : granite
+          ? (1 - u * 0.45) * (1 - 0.89 * Math.pow(u, 2.1))
+          : 1.04 - 0.57 * u - 0.1 * u * u;
+      const ridge = 0.78 + joint * 0.24 + column * 0.12 + (grain - 0.5) * 0.05;
+      const px = ca * scale * ridge * w,
+        pz = sa * scale * ridge * depth;
+      const crown = (noise(ca * 2, sa * 2, seed) - 0.49) * (mesa ? 0.06 : 0.125);
       points.push(
-        x + px + (kind === 'granite' ? u * w * 0.29 : 0),
-        y + h * (u + (j === 0 ? 0 : cap[i] * u)),
+        x + px + (granite ? (u * u - 0.25 * u) * w * 0.65 : 0),
+        y + h * (u + crown * u + (grain - 0.5) * Math.sin(u * Math.PI) * 0.035),
         z + pz - u * depth * 0.13,
       );
-      color
-        .copy(shadow)
-        .lerp(bright, (0.13 + 0.66 * u + (j % 3 === 0 ? 0.13 : 0)) * (0.78 + 0.22 * rand()));
-      if (kind === 'granite') color.lerp(bright, ramp(0.73, 0.98, u + (i % 3) * 0.09) * 0.82);
+      color.copy(shadow).lerp(bright, 0.1 + joint * 0.34 + grain * 0.25 + column * 0.14);
+      if (mesa) {
+        color.lerp(sandstone, ramp(0.23, 0.86, Math.sin(bedding)) * (0.22 + grain * 0.29));
+        color.multiplyScalar(0.82 + 0.19 * column + 0.13 * joint);
+      } else if (granite) {
+        // Snow accumulates in narrow gullies and on the summit ledges of the rock face.
+        const gully = 1 - column;
+        const drift = ramp(0.62, 0.84, gully * 0.43 + joint * 0.28 + u * 0.5 + grain * 0.15);
+        color.lerp(snow, Math.max(drift, ramp(0.88, 0.998, u) * (0.75 + grain * 0.25)));
+        color.multiplyScalar(0.88 + joint * 0.2 + Math.cos(a + 0.55) * 0.065);
+      } else {
+        color.lerp(snow, ramp(0.11, 0.94, u + joint * 0.24) * 0.94);
+      }
       shades.push(color.r, color.g, color.b);
       if (j < levels) {
         const k = j * n + i,
@@ -741,6 +799,68 @@ function exposedRock(
   face.receiveShadow = true;
   scene.add(face);
 }
+function glacierSeams(scene: T.Scene, ground: Land['ground'], seed: number) {
+  const random = trailRandom(seed + 4841);
+  const vertices: number[] = [],
+    colors: number[] = [],
+    indices: number[] = [];
+  const lip = new T.Color('#f0f6f6'),
+    wall = new T.Color('#91b4c1'),
+    deep = new T.Color('#678b9b');
+  for (let line = 0; line < 28; line++) {
+    const side = line % 2 ? -1 : 1;
+    const x0 = side * (7 + random() * 38),
+      z0 = 8 - random() * 65;
+    const length = 4 + random() * 15,
+      phase = random() * 6;
+    const width = 0.15 + random() * 0.53;
+    let last = -1;
+    for (let segment = 0; segment <= 17; segment++) {
+      const t = segment / 17,
+        envelope = Math.sin(t * Math.PI);
+      const x = x0 + t * length * side;
+      const z = z0 + t * length * 0.14 + Math.sin(phase + t * 6) * 0.53 + random() * 0.13;
+      const current = vertices.length / 3;
+      for (const [offset, shade] of [
+        [-0.68, lip],
+        [-0.33, wall],
+        [0.19, deep],
+        [0.47, lip],
+      ] as const) {
+        const cross = z + offset * width * envelope;
+        vertices.push(x, ground(x, cross) + 0.045, cross);
+        colors.push(shade.r, shade.g, shade.b);
+      }
+      if (last >= 0) {
+        for (let band = 0; band < 3; band++)
+          indices.push(
+            last + band,
+            current + band,
+            last + band + 1,
+            last + band + 1,
+            current + band,
+            current + band + 1,
+          );
+      }
+      last = current;
+    }
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices);
+  scene.add(
+    new T.Mesh(
+      geo,
+      new T.MeshBasicMaterial({
+        vertexColors: true,
+        side: T.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+      }),
+    ),
+  );
+}
 function terrainDetails(
   scene: T.Scene,
   chapter: Chapter,
@@ -749,7 +869,11 @@ function terrainDetails(
   rand: () => number,
 ) {
   if (biome === 'alpine') {
-    exposedRock(scene, 5, -65, 0, 17, 49, 16, 'granite', rand);
+    glacierSeams(scene, ground, chapter.number);
+    // The Thumb rises from a broad glacier and an irregular granite buttress.
+    exposedRock(scene, -13, -86, -4, 19, 24, 18, 'granite', rand);
+    exposedRock(scene, 18, -95, -5, 30, 30, 22, 'granite', rand);
+    exposedRock(scene, 4, -86, -4, 13.5, 48, 17, 'granite', rand);
     for (let i = 0; i < 13; i++) {
       const x = (i % 2 === 0 ? -1 : 1) * (14 + rand() * 19),
         z = -43 + rand() * 47;
@@ -893,9 +1017,9 @@ export function buildTrailTerrain(scene: T.Scene, chapter: Chapter, shadows: boo
     seed = chapter.number * 247 + 11,
     rand = trailRandom(seed);
   const direction = new T.Vector3(
-    weather === 'dusk' ? -0.61 : 0.58,
-    weather === 'gold' || weather === 'dusk' ? 0.235 : weather === 'spring' ? 0.335 : 0.58,
-    -0.91,
+    weather === 'spring' || weather === 'cloud' ? -0.83 : weather === 'dusk' ? -0.61 : 0.58,
+    weather === 'gold' || weather === 'dusk' ? 0.28 : weather === 'spring' ? 0.54 : 0.68,
+    weather === 'spring' ? 0.64 : weather === 'cloud' ? 0.31 : -0.91,
   ).normalize();
   scene.background = new T.Color(palette[1]);
   scene.fog = new T.FogExp2(
@@ -915,9 +1039,16 @@ export function buildTrailTerrain(scene: T.Scene, chapter: Chapter, shadows: boo
     chapter.number,
     weather === 'rain' || weather === 'cloud',
   );
-  const hemi = new T.HemisphereLight('#f2f3e9', biome === 'desert' ? '#b68d6f' : '#99947d', 1.58);
+  const hemi = new T.HemisphereLight(
+    '#e0efff',
+    biome === 'desert' ? '#c19a76' : biome === 'alpine' ? '#cedde8' : '#b6a990',
+    1.72,
+  );
   scene.add(hemi);
-  const sun = new T.DirectionalLight(palette[4], weather === 'rain' ? 1.35 : 2.17);
+  const sun = new T.DirectionalLight(
+    palette[4],
+    weather === 'rain' ? 1.5 : weather === 'cloud' ? 2.05 : 2.7,
+  );
   sun.position.copy(direction).multiplyScalar(49);
   sun.target.position.set(0, 0, -5);
   scene.add(sun, sun.target);

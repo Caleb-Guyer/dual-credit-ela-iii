@@ -312,8 +312,6 @@ test('the course hub launches a playable trail; notes and review survive a reloa
   expect(
     await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).entries[1].found, SAVE_KEY),
   ).toEqual([]);
-  await first.click();
-  await examine(page, chapter, 0);
   await page.keyboard.press('c');
   await page.getByRole('button', { name: '1×', exact: true }).click();
   await page.getByRole('button', { name: 'Take photograph' }).click();
@@ -337,13 +335,20 @@ test('the course hub launches a playable trail; notes and review survive a reloa
   await navigate(page, 'Field journal');
   const print = page.locator('img[src^="data:image/jpeg"]').first();
   await expect(print).toHaveAttribute('src', exposed.src);
-  if (!(await print.isVisible()))
-    await print.locator('xpath=ancestor::details[1]').locator('summary').click();
   await expect(print).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your first page is waiting.' })).toHaveCount(0);
+  const photoEntry = page.locator('.wild-journal details').filter({ hasText: chapter.title });
+  await expect(photoEntry.locator('summary')).toContainText('0 / 3 notes · 1 photo');
+  await photoEntry.locator('summary').click();
+  await photoEntry.getByRole('button', { name: /^Open chapter photograph/ }).click();
+  const enlarged = page.getByRole('dialog');
+  await expect(enlarged.getByRole('img')).toHaveAttribute('src', exposed.src);
+  await enlarged.getByRole('button', { name: 'Close dialog' }).click();
   await capturePreview(page, 'desktop-photo-journal');
   await page.reload();
   await page.getByRole('button', { name: /^Resume expedition/ }).click();
   await expect(page.getByRole('button', { name: 'Pause game' })).toBeVisible();
+  await visitSite(page, chapter, 0);
   await visitSite(page, chapter, 1);
   await visitSite(page, chapter, 2);
 
@@ -427,12 +432,25 @@ test('a mobile player can select and finish the epilogue to complete the whole j
     timeout: 45000,
   });
   await capturePreview(page, 'mobile-intro');
+  await expect(page.locator('.wt-opening .wt-touch-copy')).toBeVisible();
+  await expect(page.locator('.wt-opening .wt-keyboard-copy')).toBeHidden();
   await enter3d(page, epilogue);
   await capturePreview(page, 'mobile-trail');
   await fitsScreen(page);
   for (let i = 0; i < 3; i++) await visitSite(page, epilogue, i);
   await fitsScreen(page);
   await page.getByRole('button', { name: 'Stay in the scene', exact: true }).click();
+  await page.getByRole('button', { name: 'Scene map', exact: true }).click();
+  await page
+    .getByRole('dialog', { name: 'Scene map' })
+    .getByRole('button')
+    .filter({ hasText: epilogue.clues[0].name })
+    .click();
+  await page
+    .getByRole('dialog', { name: epilogue.clues[0].name, exact: true })
+    .getByRole('button', { name: 'Return to scene', exact: true })
+    .click();
+  await expect(page.getByRole('button', { name: 'Finish scene', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Pause game', exact: true }).click();
   await page.getByRole('button', { name: 'Study the evidence', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Connect the evidence' })).toBeVisible();

@@ -845,7 +845,16 @@
     opacity: 1;
   }
 }
+.wt-touch-copy {
+  display: none;
+}
 @media (pointer: coarse), (max-width: 740px) {
+  .wt-keyboard-copy {
+    display: none;
+  }
+  .wt-touch-copy {
+    display: inline;
+  }
   .wt-thumbpad {
     position: absolute;
     bottom: 16px;
@@ -917,10 +926,11 @@
     margin-bottom: 22px;
   }
   .wt-title-options {
-    max-width: 260px;
+    max-width: min(100%, 310px);
   }
   .wt-title-options button {
     min-height: 44px;
+    gap: 10px;
   }
   .wt-archive-control {
     left: 24px;

@@ -5,6 +5,52 @@ const metal = '#8e9791',
   dark = '#353f3c',
   tire = '#2c3031',
   cream = '#d1c8a8';
+
+// The high sky catches the top of old glass, while the reflected ridge crosses each pane at
+// a different height. Keep the glass opaque so the coachwork can stay in a single static batch.
+function glazing(w: Workshop, width: number, height: number, pane: number) {
+  const x = width / 2,
+    y = height / 2;
+  const skyline = (u: number) =>
+    height * (0.08 + 0.15 * Math.sin((pane + u) * 1.13) + 0.054 * Math.sin((pane + u) * 5.4));
+  w.box('#526b6a', [0, 0, 0], [width, height, 0.012], 'glass');
+  w.at([0, 0, 0.009], [0, 0, 0], () =>
+    w.block(
+      '#94a9a8',
+      [
+        [-x, y],
+        [x, y],
+        [x, skyline(1)],
+        [x * 0.34, skyline(0.67)],
+        [-x * 0.34, skyline(0.33)],
+        [-x, skyline(0)],
+      ],
+      0.003,
+      'glass',
+    ),
+  );
+  w.at([0, 0, 0.012], [0, 0, 0], () =>
+    w.block(
+      '#779095',
+      [
+        [-x, y],
+        [x, y],
+        [x, y - height * 0.13],
+        [-x, y - height * 0.069],
+      ],
+      0.003,
+      'glass',
+    ),
+  );
+}
+
+function axles(w: Workshop, front: number, rear: number, track: number, height: number) {
+  for (const x of [front, rear]) {
+    w.rod('#474a40', [x, height, -track], [x, height, track], height * 0.17, 'iron');
+    w.round('#515246', [x, height, 0], [height * 0.7, height * 0.62, height * 0.72], 'iron');
+  }
+  w.rod('#505146', [front, height + 0.07, 0], [rear, height, 0], 0.055, 'iron');
+}
 export function wheel(
   w: Workshop,
   x: number,
@@ -109,26 +155,26 @@ export function bus(w: Workshop, chapter = 2) {
   );
   w.box('#b5b59b', [0.72, 3.275, 0], [5.84, 0.06, 1.81], 'paint');
   w.cyl('#6c6e5a', [2.78, 3.39, -0.25], 0.105, 0.11, 0.27, 'iron');
+  axles(w, -2.96, 2.7, 1.03, 0.62);
   for (const side of [-1, 1]) {
     const z = side * 1.18;
     for (let k = 0; k < 8; k++) {
       const x = -2.39 + k * 0.812;
       w.box('#7e8475', [x, 2.46, z], [0.76, 0.91, 0.043], 'iron');
-      w.box(
-        k === 5 && side === 1 ? '#352f29' : k % 3 === 0 ? '#546969' : '#405552',
-        [x, 2.46, z + side * 0.025],
-        [0.675, 0.79, 0.028],
-        'glass',
-      );
-      w.box('#9da496', [x, 2.58, z + side * 0.045], [0.68, 0.044, 0.019], 'iron');
-      if (k !== 5)
-        w.box(
-          '#86948b',
-          [x - 0.06, 2.78, z + side * 0.047],
-          [0.48, 0.033, 0.009],
-          'glass',
-          [0, 0, -0.025],
-        );
+      w.at([x, 2.46, z + side * 0.025], [0, side > 0 ? 0 : Math.PI, 0], () => {
+        w.box('#434d45', [0, 0, 0], [0.708, 0.832, 0.018], 'rubber');
+        if (k === 5 && side === 1) {
+          // A lowered sash reveals the dim opposite wall of the empty bus.
+          w.box('#49483e', [0, 0, 0.016], [0.675, 0.79, 0.012], 'paint');
+          w.box('#687368', [0.19, 0.045, 0.025], [0.045, 0.65, 0.009], 'iron');
+          w.at([0, -0.208, 0.027], [0, 0, 0], () => glazing(w, 0.675, 0.369, k));
+          w.box('#a0a497', [0, -0.012, 0.051], [0.69, 0.047, 0.022], 'iron');
+        } else {
+          w.at([0, 0, 0.016], [0, 0, 0], () => glazing(w, 0.675, 0.79, side > 0 ? k : 8 - k));
+          w.box('#a0a497', [0, 0.12, 0.044], [0.69, 0.044, 0.021], 'iron');
+          w.box('#72766c', [0.238, 0.086, 0.052], [0.081, 0.034, 0.022], 'iron');
+        }
+      });
     }
     w.box(cream, [0.55, 1.88, z], [6.97, 0.077, 0.045]);
     w.box('#636657', [0.6, 1.8, z], [7.06, 0.045, 0.04], 'iron');
@@ -147,7 +193,28 @@ export function bus(w: Workshop, chapter = 2) {
         [0.02 + (k % 5) * 0.025, 0.023 + (k % 3) * 0.01, 0.013],
       );
     }
-    for (const x of [-2.96, 2.7]) wheel(w, x, 0.62, side * 1.07, 0.615, 0.335, 8);
+    for (const x of [-2.96, 2.7]) {
+      // An inset arch liner closes the gap between each arch and its tire.
+      w.at([x, 0.62, side * 1.124], [0, 0, 0], () =>
+        w.block(
+          '#3e4841',
+          [
+            [-0.83, 0],
+            [-0.8, 0.32],
+            [-0.66, 0.59],
+            [-0.39, 0.79],
+            [0, 0.87],
+            [0.37, 0.79],
+            [0.63, 0.61],
+            [0.79, 0.32],
+            [0.83, 0],
+          ],
+          0.021,
+          'rubber',
+        ),
+      );
+      wheel(w, x, 0.62, side * 1.07, 0.615, 0.335, 8);
+    }
     w.box('#858c77', [3.87, 1.59, z], [0.28, 0.28, 0.028], 'iron');
     w.box('#984e38', [4.1, 1.28, z], [0.1, 0.19, 0.056]);
   }
@@ -237,8 +304,27 @@ export function pickup(w: Workshop, color = '#7b8d80') {
   );
   w.box('#596f61', [-1.89, 1.48, 0], [1.3, 0.067, 1.78]);
   w.box(dark, [1.72, 0.78, 0], [1.78, 0.11, 1.68], 'iron');
+  axles(w, -1.71, 1.76, 0.82, 0.46);
+  for (let rib = -3; rib <= 3; rib++)
+    w.box('#758579', [1.7, 0.847, rib * 0.206], [1.64, 0.026, 0.051], 'iron');
+  // A sliding rear cab window, instrument shelf and tailgate hardware read from the trail.
+  w.at([0.877, 1.773, 0], [0, half, 0], () => {
+    w.box('#515b50', [0, 0, 0], [1.55, 0.433, 0.027], 'rubber');
+    w.at([0, 0, 0.021], [0, 0, 0], () => glazing(w, 1.47, 0.365, 2));
+    for (const x of [-0.26, 0.23]) w.box('#66756f', [x, 0, 0.048], [0.026, 0.363, 0.023], 'iron');
+    w.box('#929c85', [0, -0.199, 0.028], [1.46, 0.018, 0.018], 'iron');
+  });
   w.box(color, [2.5, 1.13, 0], [0.15, 0.67, 1.84]);
   w.box('#c7c0a4', [2.59, 1.19, 0], [0.023, 0.16, 1.71]);
+  w.at([2.607, 1.32, 0], [0, half, 0], () => {
+    w.box('#454c43', [0, 0, 0], [0.29, 0.078, 0.021], 'rubber');
+    w.box(metal, [0, 0.017, 0.018], [0.205, 0.025, 0.025], 'iron');
+    for (const s of [-1, 1]) {
+      w.box('#77796e', [s * 0.805, -0.113, 0.004], [0.163, 0.303, 0.033], 'iron');
+      w.box('#b45543', [s * 0.805, -0.09, 0.03], [0.128, 0.202, 0.025], 'glass');
+      w.box('#d1bc96', [s * 0.805, -0.216, 0.031], [0.125, 0.042, 0.025], 'glass');
+    }
+  });
   for (const s of [-1, 1]) {
     const z = 0.94 * s;
     w.box(color, [1.74, 1.12, z], [1.78, 0.69, 0.13]);
@@ -257,6 +343,24 @@ export function pickup(w: Workshop, color = '#7b8d80') {
         'glass',
       );
     });
+    w.at([0, 0, z + s * 0.039], [0, 0, 0], () =>
+      w.block(
+        '#899fa1',
+        [
+          [-0.826, 1.628],
+          [-0.645, 2.008],
+          [0.54, 2.008],
+          [0.637, 1.961],
+          [0.637, 1.779],
+          [0.34, 1.758],
+          [0.04, 1.803],
+          [-0.27, 1.724],
+          [-0.53, 1.716],
+        ],
+        0.005,
+        'glass',
+      ),
+    );
     w.box('#a8afa2', [0.23, 1.76, z + s * 0.04], [0.042, 0.52, 0.02], 'iron');
     w.box('#47584e', [0.65, 1.1, z + s * 0.037], [0.019, 0.64, 0.029], 'iron');
     w.box(metal, [0.49, 1.38, z + s * 0.045], [0.21, 0.048, 0.072], 'iron');

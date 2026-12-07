@@ -506,3 +506,160 @@ export function updateSetpiece(
     }
   });
 }
+
+type TireLayout = { front: number; back: number; track: number; body: number; breadth: number };
+const pickupTires = { front: -1.71, back: 1.76, track: 0.87, body: 2.94, breadth: 1.3 };
+const busTires = { front: -2.96, back: 2.7, track: 1.07, body: 4.65, breadth: 1.58 };
+
+/** A static, translucent contact pass works even when mobile or software GL disables shadow maps. */
+export function createGroundShadows(
+  chapter: Chapter,
+  set: T.Group,
+  stations: readonly T.Group[],
+  ground: (x: number, z: number) => number,
+) {
+  const positions: number[] = [],
+    colors: number[] = [],
+    indices: number[] = [];
+  const point = new T.Vector3();
+  // Land is a one-metre triangular grid. Sample its rendered plane between vertices so tight
+  // contact shadows neither flicker through the trail nor sit above the ground on an incline.
+  function surfaceY(x: number, z: number) {
+    const gx = Math.floor(x),
+      gz = Math.floor(z),
+      u = x - gx,
+      v = z - gz;
+    const b = ground(gx + 1, gz),
+      c = ground(gx, gz + 1);
+    return u + v <= 1
+      ? (1 - u - v) * ground(gx, gz) + u * b + v * c
+      : (u + v - 1) * ground(gx + 1, gz + 1) + (1 - v) * b + (1 - u) * c;
+  }
+  function stamp(
+    anchor: T.Object3D,
+    x: number,
+    z: number,
+    rx: number,
+    rz: number,
+    opacity: number,
+    shape = 0.84,
+  ) {
+    const base = positions.length / 3,
+      sectors = 24,
+      rings = Math.max(5, Math.ceil(Math.max(rx, rz) / 0.45));
+    const mat = anchor.matrixWorld;
+    for (let j = 0; j <= rings; j++) {
+      const radius = j / rings;
+      const a = opacity * (1 - T.MathUtils.smoothstep(radius, 0.28, 1));
+      for (let i = 0; i < sectors; i++) {
+        const angle = (i * Math.PI * 2) / sectors,
+          dx = Math.cos(angle),
+          dz = Math.sin(angle);
+        point
+          .set(
+            x + Math.sign(dx) * Math.pow(Math.abs(dx), shape) * rx * radius,
+            0,
+            z + Math.sign(dz) * Math.pow(Math.abs(dz), shape) * rz * radius,
+          )
+          .applyMatrix4(mat);
+        positions.push(point.x, surfaceY(point.x, point.z) + 0.012, point.z);
+        colors.push(1, 1, 1, a);
+        if (j) {
+          const prev = base + (j - 1) * sectors + i,
+            next = base + (j - 1) * sectors + ((i + 1) % sectors);
+          indices.push(prev, prev + sectors, next + sectors, prev, next + sectors, next);
+        }
+      }
+    }
+  }
+  function feet(x: number, z: number) {
+    stamp(set, x, z, 0.43, 0.37, 0.44);
+    for (const side of [-1, 1]) stamp(set, x + side * 0.1, z + 0.05, 0.13, 0.21, 0.44);
+  }
+  set.updateWorldMatrix(true, true);
+  let wheels: TireLayout | undefined;
+  if (chapter.number === 1) wheels = pickupTires;
+  if ([2, 16, 18, 19].includes(chapter.number)) wheels = busTires;
+  if (chapter.number === 4)
+    wheels = { front: -1.32, back: 1.18, track: 0.71, body: 2.28, breadth: 1.1 };
+  if (wheels) {
+    // Seat the rigid vehicle on the plane through its actual four contact patches. The
+    // carrier tilts in model space, leaving the trail's collision rectangle and yaw intact.
+    const wheelHeight = (x: number, z: number) => {
+      point.set(x, 0, z).applyMatrix4(set.matrixWorld);
+      return surfaceY(point.x, point.z) - point.y;
+    };
+    const fl = wheelHeight(wheels.front, -wheels.track),
+      fr = wheelHeight(wheels.front, wheels.track);
+    const bl = wheelHeight(wheels.back, -wheels.track),
+      br = wheelHeight(wheels.back, wheels.track);
+    const dx = (bl + br - (fl + fr)) / (2 * (wheels.back - wheels.front));
+    const dz = (fr + br - (fl + bl)) / (4 * wheels.track);
+    let carrier = set.getObjectByName('Vehicle suspension');
+    if (!carrier) {
+      carrier = new T.Group();
+      carrier.name = 'Vehicle suspension';
+      carrier.add(...set.children.slice());
+      set.add(carrier);
+    }
+    carrier.rotation.set(-Math.atan(dz), 0, Math.atan(dx));
+    carrier.position.y = (fl + fr + bl + br) / 4 - (dx * (wheels.front + wheels.back)) / 2 - 0.011;
+    carrier.updateWorldMatrix(false, true);
+    stamp(set, 0, 0, wheels.body, wheels.breadth, 0.64, 0.63);
+    for (const x of [wheels.front, wheels.back])
+      for (const s of [-1, 1]) {
+        stamp(set, x, s * wheels.track, 0.57, 0.38, 0.66);
+        stamp(set, x, s * wheels.track, 0.3, 0.22, 0.51);
+      }
+    if (chapter.number === 1) feet(-1.85, 1.53);
+    if (chapter.number === 19) {
+      feet(1.74, 1.79);
+      feet(0.98, 1.91);
+    }
+  } else {
+    const box = new T.Box3().setFromObject(set),
+      center = box.getCenter(new T.Vector3()),
+      extent = box.getSize(new T.Vector3());
+    const anchor = new T.Group();
+    anchor.position.set(center.x, 0, center.z);
+    anchor.updateMatrixWorld();
+    stamp(anchor, 0, 0, extent.x * 0.54, extent.z * 0.54, 0.41, 0.71);
+  }
+  for (const station of stations) {
+    station.updateWorldMatrix(true, true);
+    const box = new T.Box3().setFromObject(station);
+    if (box.isEmpty()) continue;
+    const extent = box.getSize(new T.Vector3()),
+      center = station.worldToLocal(box.getCenter(new T.Vector3()));
+    const low = extent.y < 0.74;
+    stamp(
+      station,
+      center.x,
+      center.z,
+      Math.max(0.17, extent.x * (low ? 0.68 : 0.64)),
+      Math.max(0.15, extent.z * (low ? 0.71 : 0.69)),
+      low ? 0.5 : 0.36,
+    );
+  }
+  const geom = new T.BufferGeometry();
+  geom.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+  geom.setAttribute('color', new T.Float32BufferAttribute(colors, 4));
+  geom.setIndex(indices);
+  const shadow = new T.Mesh(
+    geom,
+    new T.MeshBasicMaterial({
+      color: '#151c19',
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      side: T.DoubleSide,
+      forceSinglePass: true,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    }),
+  );
+  shadow.name = 'Ground contact';
+  shadow.renderOrder = 1;
+  return shadow;
+}

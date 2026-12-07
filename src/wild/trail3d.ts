@@ -1,5 +1,10 @@
 import * as T from 'three';
-import { createSetpiece, createEvidenceProp, updateSetpiece } from './setpieces';
+import {
+  createSetpiece,
+  createEvidenceProp,
+  createGroundShadows,
+  updateSetpiece,
+} from './setpieces';
 import { buildTrailTerrain, type Blocker } from './trail-terrain';
 import { Workshop } from './modelcraft';
 import type { Chapter } from './types';
@@ -63,6 +68,63 @@ export function chapterTrailSites(number: number) {
   return [first, { x: bx, z: bz }, { x: cx, z: cz }];
 }
 export const trailSites = (chapter: Chapter) => chapterTrailSites(chapter.number);
+type GroundPoint = { x: number; z: number };
+type Walkable = (x: number, z: number) => boolean;
+function clearSegment(a: GroundPoint, b: GroundPoint, walkable: Walkable) {
+  const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.18));
+  for (let i = 1; i <= steps; i++) {
+    const mix = i / steps;
+    if (!walkable(a.x + (b.x - a.x) * mix, a.z + (b.z - a.z) * mix)) return false;
+  }
+  return true;
+}
+// Tap-to-walk finds an accessible viewing position. The grid is local to the start so a
+// player beside a fender or at the water's edge never snaps to the wrong side of it.
+function approachRoute(start: GroundPoint, site: GroundPoint, walkable: Walkable): GroundPoint[] {
+  const reach = 1.48,
+    range = Math.hypot(site.x - start.x, site.z - start.z),
+    fraction = Math.max(0, 1 - reach / Math.max(0.01, range));
+  const direct = {
+    x: start.x + (site.x - start.x) * fraction,
+    z: start.z + (site.z - start.z) * fraction,
+  };
+  if (clearSegment(start, direct, walkable)) return [direct];
+  const step = 0.6;
+  const queue = [{ x: start.x, z: start.z, ix: 0, iz: 0, parent: -1 }],
+    seen = new Set(['0,0']);
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    const point = queue[cursor];
+    if (Math.hypot(point.x - site.x, point.z - site.z) <= reach) {
+      const path: GroundPoint[] = [];
+      for (let i = cursor; i >= 0; i = queue[i].parent) path.push(queue[i]);
+      path.reverse();
+      const turns: GroundPoint[] = [];
+      for (let i = 0; i < path.length - 1;) {
+        let j = path.length - 1;
+        while (j > i + 1 && !clearSegment(path[i], path[j], walkable)) j--;
+        turns.push(path[j]);
+        i = j;
+      }
+      return turns;
+    }
+    for (const [dx, dz] of [
+      [0, -1],
+      [-1, 0],
+      [1, 0],
+      [0, 1],
+    ]) {
+      const ix = point.ix + dx,
+        iz = point.iz + dz,
+        key = ix + ',' + iz;
+      if (seen.has(key)) continue;
+      const next = { ix, iz, x: start.x + ix * step, z: start.z + iz * step, parent: cursor };
+      if (!clearSegment(point, next, walkable)) continue;
+      seen.add(key);
+      queue.push(next);
+    }
+  }
+  return [];
+}
 // All collision checks are horizontal; camera altitude always follows the surface.
 export function canWalkTrail(x: number, z: number, obstacles: readonly Blocker[]) {
   if (x < -11 || x > 11 || z < -22.5 || z > 12) return false;
@@ -445,7 +507,7 @@ export function createTrail3D(options: TrailOptions): Trail3D {
     renderer.shadowMap.needsUpdate = true;
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.03;
+    renderer.toneMappingExposure = 1.08;
     const camera = new T.PerspectiveCamera(63, 1, 0.055, 390);
     const land = buildTrailTerrain(scene, chapter, shadows),
       set = createSetpiece(chapter);
@@ -461,12 +523,13 @@ export function createTrail3D(options: TrailOptions): Trail3D {
     set.position.set(heroX, land.ground(heroX, heroZ) - 0.02, heroZ);
     scene.add(set);
     // Reserve the central mass; scattered props at the outskirts do not form invisible walls.
-    land.blockers.push({
-      x: heroX,
-      z: heroZ,
-      rx: Math.max(1, size.x * 0.38),
-      rz: Math.max(1, size.z * 0.37),
-    });
+    if (!truck && !bus)
+      land.blockers.push({
+        x: heroX,
+        z: heroZ,
+        rx: Math.max(1, size.x * 0.38),
+        rz: Math.max(1, size.z * 0.37),
+      });
     const sites = chapterTrailSites(chapter.number),
       collected = new Set(options.found);
     const tags: T.Sprite[] = [];
@@ -490,9 +553,26 @@ export function createTrail3D(options: TrailOptions): Trail3D {
       tags.push(sprite);
       scene.add(sprite);
     });
+    scene.add(
+      createGroundShadows(
+        chapter,
+        set,
+        dressed.map((station) => station.group),
+        land.ground,
+      ),
+    );
     const position = { x: 0, z: 9, yaw: small ? 0.2 : 0.08 };
-    const canStand = (x: number, z: number) =>
-      land.walkable(x, z) && canWalkTrail(x, z, land.blockers);
+    const cosBody = Math.cos(set.rotation.y),
+      sinBody = Math.sin(set.rotation.y);
+    const canStand = (x: number, z: number) => {
+      if (!land.walkable(x, z) || !canWalkTrail(x, z, land.blockers)) return false;
+      if (!bus && !truck) return true;
+      const dx = x - heroX,
+        dz = z - heroZ;
+      const localX = dx * cosBody - dz * sinBody,
+        localZ = dx * sinBody + dz * cosBody;
+      return Math.abs(localX) > (bus ? 4.42 : 2.82) || Math.abs(localZ) > (bus ? 1.39 : 1.14);
+    };
     if (
       options.position &&
       [options.position.x, options.position.z, options.position.yaw].every(Number.isFinite) &&
@@ -518,6 +598,7 @@ export function createTrail3D(options: TrailOptions): Trail3D {
       hudInterval = 0,
       near: number | null = null,
       autoSite: number | null = null;
+    let waypoints: GroundPoint[] = [];
     let wasPadPressed = false,
       lens = 1;
     const keys = new Set<string>();
@@ -716,23 +797,33 @@ export function createTrail3D(options: TrailOptions): Trail3D {
       }
       if (!!strafe || !!forward || !!turn) autoSite = null;
       position.yaw = normalAngle(position.yaw + (turn * dt * 1.9) / lens);
-      const target = autoSite === null ? null : sites[autoSite];
-      if (target) {
-        const dx = target.x - position.x,
-          dz = target.z - position.z,
-          d = Math.hypot(dx, dz);
-        position.yaw = normalAngle(position.yaw + targetRay(dx, dz) * Math.min(1, dt * 9));
-        if (d < 1.78) {
-          inspect(autoSite!);
-          if (disposed || paused) return;
-        } else forward = 0.95;
-      }
       const norm = Math.max(1, Math.hypot(strafe, forward)),
         speed = (run ? 4.9 : 3.05) / norm;
       const cos = Math.cos(position.yaw),
         sin = Math.sin(position.yaw);
       vx = T.MathUtils.damp(vx, (cos * strafe + sin * forward) * speed, 12, dt);
       vz = T.MathUtils.damp(vz, (sin * strafe - cos * forward) * speed, 12, dt);
+      if (autoSite !== null) {
+        const point = waypoints[0];
+        if (point) {
+          const dx = point.x - position.x,
+            dz = point.z - position.z,
+            d = Math.hypot(dx, dz);
+          const step = d > 0 ? Math.min(2.95, d / Math.max(0.001, dt)) / d : 0;
+          vx = dx * step;
+          vz = dz * step;
+          position.yaw = normalAngle(position.yaw + targetRay(dx, dz) * Math.min(1, dt * 10));
+          if (d < 0.035) waypoints.shift();
+        } else {
+          const i = autoSite,
+            site = sites[i];
+          position.yaw = Math.atan2(site.x - position.x, position.z - site.z);
+          setCamera(0);
+          nearby();
+          inspect(i);
+          if (disposed || paused) return;
+        }
+      }
       const oldX = position.x,
         oldZ = position.z;
       const xx = oldX + vx * dt,
@@ -801,7 +892,14 @@ export function createTrail3D(options: TrailOptions): Trail3D {
       keys.delete(e.key.toLowerCase());
     }
     function down(e: PointerEvent) {
-      if (paused || disposed || !e.isPrimary || e.button !== 0) return;
+      if (
+        paused ||
+        disposed ||
+        pointer ||
+        (e.pointerType !== 'touch' && !e.isPrimary) ||
+        e.button !== 0
+      )
+        return;
       pointer = {
         id: e.pointerId,
         x: e.clientX,
@@ -853,13 +951,16 @@ export function createTrail3D(options: TrailOptions): Trail3D {
       if (match !== -1) {
         if (near === match) interact();
         else {
-          autoSite = match;
-          request();
+          waypoints = approachRoute(position, sites[match], canStand);
+          if (waypoints.length) {
+            autoSite = match;
+            request();
+          }
         }
       }
     }
-    function cancel() {
-      pointer = null;
+    function cancel(e: PointerEvent) {
+      if (pointer?.id === e.pointerId) pointer = null;
     }
     function resize() {
       if (disposed) return;

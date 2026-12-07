@@ -1,19 +1,25 @@
 export type CameraPosition = { x: number; z: number; yaw: number };
 export type Print = { image: string; caption: string };
-const cache = new Map<string, string>();
+const cache = new Map<string, { value: string; unsaved: boolean }>();
 function read(key: string) {
+  const local = cache.get(key);
+  if (local?.unsaved) return local.value;
   try {
-    return cache.get(key) ?? localStorage.getItem(key);
+    const value = localStorage.getItem(key);
+    if (value === null) cache.delete(key);
+    else cache.set(key, { value, unsaved: false });
+    return value;
   } catch {
-    return cache.get(key) ?? null;
+    return local?.value ?? null;
   }
 }
 function store(key: string, value: string) {
-  cache.set(key, value);
   try {
     localStorage.setItem(key, value);
+    cache.set(key, { value, unsaved: false });
     return true;
   } catch {
+    cache.set(key, { value, unsaved: true });
     return false;
   }
 }

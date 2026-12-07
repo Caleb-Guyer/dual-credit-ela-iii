@@ -41,7 +41,6 @@ export default function WildCampaign() {
   const current = chapters[save.current - 1];
   const entry = save.entries[save.current] ?? blankEntry();
   const found = Object.values(save.entries).reduce((n, e) => n + e.found.length, 0);
-  const activities = Object.values(save.entries).filter((e) => e.activity).length;
   let lead = save.current;
   if (entry.page === 'result' && count < chapters.length)
     lead =
@@ -109,13 +108,17 @@ export default function WildCampaign() {
     else void audio.current.enable();
     persist((s) => ({ ...s, sound: !save.sound }));
   }
-  const prints =
+  const journalPages =
     screen === 'journal'
       ? chapters.flatMap((ch) => {
           const print = readPrint(ch.number);
-          return print ? [{ ch, print }] : [];
+          const e = save.entries[ch.number];
+          return print || e?.found.length || e?.activity
+            ? [{ ch, e: e ?? blankEntry(), print }]
+            : [];
         })
       : [];
+  const prints = journalPages.flatMap(({ ch, print }) => (print ? [{ ch, print }] : []));
   const selectedPrint = prints.find((p) => p.ch.number === enlarged);
   return (
     <main className={'wild-app wild-screen-' + screen}>
@@ -253,7 +256,7 @@ export default function WildCampaign() {
               </p>
             </Dialog>
           )}
-          {!found && !activities ? (
+          {!journalPages.length ? (
             <div className="wild-empty">
               <BookOpen size={31} />
               <h2>Your first page is waiting.</h2>
@@ -264,58 +267,67 @@ export default function WildCampaign() {
             </div>
           ) : (
             <div className="wild-journal">
-              {chapters
-                .filter(
-                  (c) => save.entries[c.number]?.found.length || save.entries[c.number]?.activity,
-                )
-                .map((c) => {
-                  const e = save.entries[c.number];
-                  return (
-                    <details key={c.number}>
-                      <summary>
-                        <span className="wild-label">{chapterLabel(c.number)}</span>
-                        <b>{c.title}</b>
-                        <small>{e.found.length} / 3 notes</small>
-                        <ChevronRight size={16} />
-                      </summary>
-                      <div className="wild-journal-content">
-                        {e.activity && (
-                          <div>
-                            <span className="wild-label">
-                              <Check size={15} /> Field activity complete
-                            </span>
-                            <h3>{activityTitle(c.number)}</h3>
-                          </div>
-                        )}
-                        {e.found.map((i) => (
-                          <div key={i}>
-                            <span className="wild-label">Field note 0{i + 1}</span>
-                            <h3>{c.clues[i].name}</h3>
-                            <p>{c.clues[i].text}</p>
-                          </div>
-                        ))}
-                        {e.last.length === 3 && (
-                          <div>
-                            <span className="wild-label">Chapter review · Best {e.best}/3</span>
-                            {c.questions.map((q, i) => (
-                              <div className="wild-journal-q" key={q.prompt}>
-                                <b>{q.prompt}</b>
-                                <p>Your answer · {q.options[e.last[i]]}</p>
-                                {q.answer !== e.last[i] && (
-                                  <p>Correct answer · {q.options[q.answer]}</p>
-                                )}
-                                <p>{q.why}</p>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        <button className="wild-secondary" onClick={() => open(c.number)}>
-                          Return to chapter
-                        </button>
-                      </div>
-                    </details>
-                  );
-                })}
+              {journalPages.map(({ ch: c, e, print }) => {
+                return (
+                  <details key={c.number}>
+                    <summary>
+                      <span className="wild-label">{chapterLabel(c.number)}</span>
+                      <b>{c.title}</b>
+                      <small>
+                        {e.found.length} / 3 notes{print && ' · 1 photo'}
+                      </small>
+                      <ChevronRight size={16} />
+                    </summary>
+                    <div className="wild-journal-content">
+                      {print && (
+                        <div>
+                          <span className="wild-label">Photograph</span>
+                          <button
+                            className="wild-link"
+                            onClick={() => setEnlarged(c.number)}
+                            aria-label={'Open chapter photograph · ' + print.caption}
+                          >
+                            {print.caption}
+                          </button>
+                        </div>
+                      )}
+                      {e.activity && (
+                        <div>
+                          <span className="wild-label">
+                            <Check size={15} /> Field activity complete
+                          </span>
+                          <h3>{activityTitle(c.number)}</h3>
+                        </div>
+                      )}
+                      {e.found.map((i) => (
+                        <div key={i}>
+                          <span className="wild-label">Field note 0{i + 1}</span>
+                          <h3>{c.clues[i].name}</h3>
+                          <p>{c.clues[i].text}</p>
+                        </div>
+                      ))}
+                      {e.last.length === 3 && (
+                        <div>
+                          <span className="wild-label">Chapter review · Best {e.best}/3</span>
+                          {c.questions.map((q, i) => (
+                            <div className="wild-journal-q" key={q.prompt}>
+                              <b>{q.prompt}</b>
+                              <p>Your answer · {q.options[e.last[i]]}</p>
+                              {q.answer !== e.last[i] && (
+                                <p>Correct answer · {q.options[q.answer]}</p>
+                              )}
+                              <p>{q.why}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <button className="wild-secondary" onClick={() => open(c.number)}>
+                        Return to chapter
+                      </button>
+                    </div>
+                  </details>
+                );
+              })}
             </div>
           )}
         </section>

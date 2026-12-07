@@ -654,7 +654,7 @@ const edits: SceneEdit[] = [
   },
   {
     direction:
-      'Walk through the bus with Walt and Billie. Notice the ordinary thing she recognizes and what the two of them leave behind.',
+      'Join Walt and Billie at the bus. What does Billie recognize from home, and what do they leave behind?',
     cut: 'The helicopter lifts off. The plaque, the suitcase and a mother’s request stay behind at the bus.',
     objects: [
       object(

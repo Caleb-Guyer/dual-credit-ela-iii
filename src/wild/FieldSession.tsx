@@ -186,6 +186,7 @@ export default function FieldSession({
     distance = useRef<HTMLSpanElement>(null),
     needle = useRef<HTMLElement>(null);
   const pos = useRef<CameraPosition>(readPosition(ch.number) ?? { x: 0, z: 9, yaw: 0 });
+  const finishedOnThisObject = useRef(false);
   const started = useRef(!!readPosition(ch.number)),
     entryRef = useRef(entry),
     modeRef = useRef(mode),
@@ -195,6 +196,7 @@ export default function FieldSession({
   entryRef.current = entry;
   const openExam = (i: number) => {
     if (modeRef.current !== 'roam') return;
+    finishedOnThisObject.current = false;
     game.current?.setPaused(true);
     setExam(i);
   };
@@ -347,8 +349,8 @@ export default function FieldSession({
   const firstMissing = ch.clues.find((_, i) => !entry.found.includes(i));
   function closeExam() {
     setExam(null);
-    if (entryRef.current.found.length === 3) setMode('cut');
-    else setMode('roam');
+    setMode(finishedOnThisObject.current ? 'cut' : 'roam');
+    finishedOnThisObject.current = false;
   }
   function jump(i: number) {
     setMode('roam');
@@ -396,7 +398,7 @@ export default function FieldSession({
         <div className="wt-hud">
           <header className="wt-hud-top">
             <div className="wt-slug">
-              <span>{chapterLabel(ch.number)}</span>
+              <span>{ch.number === 19 ? ch.place : chapterLabel(ch.number)}</span>
               <h1>{ch.title}</h1>
             </div>
             <div className="wt-tools">
@@ -519,9 +521,16 @@ export default function FieldSession({
               {engine === 'loading' ? 'Opening scene…' : 'Enter scene'}
             </button>
             <small>
-              {engine === '2d'
-                ? 'Illustrated trail · use the arrow keys'
-                : 'WASD to walk · drag to look · E to examine'}
+              <span className="wt-keyboard-copy">
+                {engine === '2d'
+                  ? 'Illustrated trail · use the arrow keys'
+                  : 'WASD to walk · drag to look · E to examine'}
+              </span>
+              <span className="wt-touch-copy">
+                {engine === '2d'
+                  ? 'Hold an arrow to walk, or tap a marker to visit it.'
+                  : 'Hold the arrows to walk. Drag the scene to look around. Tap Examine beside an object.'}
+              </span>
             </small>
           </div>
         </div>
@@ -615,9 +624,17 @@ export default function FieldSession({
             </button>
           </div>
           <p className="wt-instructions">
-            {engine === '3d'
-              ? 'Move with WASD or the up and down arrows. Drag or use left and right arrows to look. Hold Shift to run. Press E to examine, M for the map, C for the camera, and Esc to pause.'
-              : 'Walk with the arrow keys and press E to examine. The scene map takes you directly to each site.'}
+            <span className="wt-keyboard-copy">
+              {engine === '3d'
+                ? 'Move with WASD or the up and down arrows. Drag or use left and right arrows to look. Hold Shift to run. Press E to examine, M for the map, C for the camera, and Esc to pause.'
+                : 'Walk with the arrow keys and press E to examine. The scene map takes you directly to each site.'}
+            </span>
+            <span className="wt-touch-copy">
+              {engine === '3d'
+                ? 'Hold the on-screen arrows to walk and drag the scene to turn. Tap Examine when you reach an object.'
+                : 'Hold an on-screen arrow to walk, or tap a marker to visit it.'}{' '}
+              The scene map can take you straight to a field site.
+            </span>
           </p>
         </Dialog>
       )}
@@ -643,6 +660,7 @@ export default function FieldSession({
             if (exam === null || entryRef.current.found.includes(exam)) return;
             game.current?.markFound?.(exam);
             const found = [...entryRef.current.found, exam];
+            finishedOnThisObject.current = found.length === ch.clues.length;
             entryRef.current = { ...entryRef.current, found };
             update({ found });
             sound.cue('find');
