@@ -29,6 +29,7 @@ import DouglassCampaign from './douglass/Campaign';
 const NextDouglassCampaign = lazy(() => import('./douglass-next/Campaign'));
 const FinalDouglassCampaign = lazy(() => import('./douglass-final/Campaign'));
 const ConcordCampaign = lazy(() => import('./concord/Campaign'));
+const WildCampaign = lazy(() => import('./wild/Campaign'));
 const nav = [
   ['home', 'Play', Feather],
   ['story', 'Story', Compass],
@@ -50,6 +51,7 @@ const routes = new Set<string>([
   'douglass-4-8',
   'douglass-9-end',
   'concord',
+  'into-the-wild',
 ]);
 export default function App() {
   const [source, setSource] = useState<number[] | null>(null);
@@ -99,6 +101,10 @@ function AppShell() {
     return () => window.removeEventListener('hashchange', handle);
   }, []);
   useEffect(() => {
+    if (route === 'into-the-wild') {
+      document.title = 'Into the Wild · Trailhead';
+      return;
+    }
     if (
       route === 'course' ||
       route === 'concord' ||
@@ -189,6 +195,18 @@ function AppShell() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   if (route === 'course') return <CourseHub />;
+  if (route === 'into-the-wild')
+    return (
+      <Suspense
+        fallback={
+          <div className="campaign-loading" role="status">
+            Opening the trail…
+          </div>
+        }
+      >
+        <WildCampaign />
+      </Suspense>
+    );
   if (route === 'douglass') return <DouglassCampaign />;
   if (route === 'concord')
     return (

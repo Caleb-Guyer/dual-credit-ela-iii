@@ -1,0 +1,309 @@
+.wf-activity {
+  --wf-ink: #203a35;
+  --wf-faint: #52665c;
+  --wf-edge: #a5afa0;
+  --wf-paper: #f6f3e8;
+  --wf-green: #154d42;
+  background: var(--wf-paper);
+  border: 1px solid var(--wf-edge);
+  border-radius: 0.5rem;
+  color: var(--wf-ink);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  text-align: left;
+}
+.wf-activity *,
+.wf-activity *::before,
+.wf-activity *::after {
+  box-sizing: border-box;
+}
+.wf-activity h3 {
+  margin: 0.45rem 0 1rem;
+  color: var(--wf-ink);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  line-height: 1.13;
+}
+.wf-activity button {
+  color: inherit;
+  border: 1px solid var(--wf-edge);
+  border-radius: 0.32rem;
+  background: #fffdf4;
+  line-height: 1.25;
+  font: inherit;
+  cursor: pointer;
+}
+.wf-activity button:hover:enabled {
+  background: #e6eddf;
+  border-color: var(--wf-green);
+}
+.wf-activity button:focus-visible {
+  outline: 3px solid #bb642f;
+  outline-offset: 2px;
+}
+.wf-activity button:disabled {
+  cursor: default;
+}
+.wf-tool,
+.wf-action,
+.wf-complete > div,
+.wf-bins button > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wf-tool,
+.wf-cue b,
+.wf-slip > span {
+  color: var(--wf-faint);
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wf-activity .wf-action {
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 0.8rem;
+  padding: 0.65rem 1rem;
+  border-color: var(--wf-green);
+  background: var(--wf-green);
+  color: #fffaf0;
+  font-weight: 700;
+}
+.wf-activity .wf-action:hover:enabled {
+  background: #206555;
+  color: white;
+}
+.wf-feedback {
+  color: var(--wf-faint);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+.wf-cue {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.9rem;
+  line-height: 1.4;
+}
+.wf-timeline {
+  padding: 0;
+  margin: 0.8rem 0 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+.wf-timeline li {
+  display: grid;
+  grid-template-columns: 1.65rem 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #c6cabb;
+  border-left: 3px solid #64826e;
+  background: #fffef6;
+  line-height: 1.36;
+}
+.wf-index {
+  place-self: center;
+  color: var(--wf-faint);
+  font:
+    700 0.875rem ui-monospace,
+    monospace;
+}
+.wf-movers {
+  display: flex;
+  gap: 0.2rem;
+}
+.wf-movers button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+}
+.wf-movers button:disabled {
+  opacity: 0.33;
+}
+.wf-slip {
+  position: relative;
+  margin: 1rem 2px 1.3rem;
+  border: 1px solid #c6b89e;
+  border-top: 0.24rem solid #b47846;
+  border-radius: 0.2rem;
+  padding: 1rem;
+  background: #fff8e5;
+  box-shadow:
+    0 4px 0 -1px #e4decb,
+    0 5px 0 -1px #adad9a;
+  cursor: grab;
+}
+.wf-slip:active {
+  cursor: grabbing;
+}
+.wf-slip strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.wf-bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.65rem;
+}
+.wf-bins button {
+  text-align: left;
+  padding: 0.8rem 0.6rem;
+  border-top: 0.22rem solid #577e6b;
+}
+.wf-bins button > span {
+  font-weight: 700;
+}
+.wf-bins small {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--wf-faint);
+  font:
+    0.85rem ui-monospace,
+    monospace;
+}
+.wf-plot {
+  position: relative;
+  height: clamp(13rem, 30vw, 17rem);
+  margin: 0.6rem 0;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  border: 1px solid #b6bca8;
+  background-color: #e0e6d5;
+  background-image:
+    repeating-radial-gradient(
+      ellipse at -20% 120%,
+      transparent 0 17px,
+      #bccbb3 18px 19px,
+      transparent 20px 27px
+    ),
+    linear-gradient(90deg, #657c5f20 1px, transparent 1px),
+    linear-gradient(#657c5f20 1px, transparent 1px);
+  background-size:
+    auto,
+    25px 25px,
+    25px 25px;
+}
+.wf-plot > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.wf-plot polyline {
+  stroke: #a45b2c;
+  stroke-width: 3;
+  fill: none;
+  stroke-linejoin: round;
+}
+.wf-plot button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 36%;
+  min-height: 44px;
+  padding: 0.37rem 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #23382a20;
+}
+.wf-plot button svg,
+.wf-bins button svg {
+  flex: none;
+}
+.wf-plot button.wf-marked {
+  background: var(--wf-green);
+  border-color: var(--wf-green);
+  color: white;
+}
+.wf-viewfinder {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.8rem;
+  border-radius: 0.35rem;
+  background: #1e3831;
+  color: #f3f3df;
+}
+.wf-viewfinder > button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  background: #294b40;
+  color: #fcf8e8;
+  border-color: #739183;
+}
+.wf-viewfinder > button:hover:enabled {
+  background: #35604f;
+  border-color: #adc5af;
+}
+.wf-sketch {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 9.7rem;
+  place-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: #e5ebd7;
+  background: radial-gradient(ellipse, #486353 0, #30493e 70%);
+  outline: 1px solid #9ab2a277;
+  outline-offset: -4px;
+}
+.wf-sketch strong {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.wf-camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+.wf-camera-controls .wf-action {
+  margin: 0;
+}
+.wf-camera-controls .wf-feedback {
+  flex: 1 1 13rem;
+}
+.wf-complete {
+  border-top: 1px solid var(--wf-edge);
+  padding-top: 1rem;
+}
+.wf-complete > div {
+  color: var(--wf-green);
+}
+.wf-activity .wf-complete p {
+  color: var(--wf-ink);
+  line-height: 1.55;
+  margin: 0.65rem 0;
+}
+@media (max-width: 480px) {
+  .wf-timeline li {
+    grid-template-columns: 1rem 1fr auto;
+    gap: 0.3rem;
+  }
+  .wf-movers {
+    flex-direction: column;
+  }
+  .wf-viewfinder {
+    gap: 0.25rem;
+    padding: 0.4rem;
+  }
+  .wf-plot button {
+    padding: 0.25rem;
+  }
+}

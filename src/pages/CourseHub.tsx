@@ -7,12 +7,22 @@ import FinalArt from '../douglass-final/Art';
 import { NextDouglassArt } from '../douglass-next/Art';
 import { readSave as readConcordSave } from '../concord/save';
 import ConcordArt from '../concord/Art';
+import { completedCount, readWildSave } from '../wild/save';
 
 export function StoryArt({
   kind,
 }: {
-  kind: 'franklin' | 'douglass' | 'douglass-next' | 'douglass-final' | 'concord';
+  kind: 'franklin' | 'douglass' | 'douglass-next' | 'douglass-final' | 'concord' | 'wild';
 }) {
+  if (kind === 'wild')
+    return (
+      <img
+        className="course-art"
+        src={import.meta.env.BASE_URL + 'wild/stampede.webp'}
+        alt=""
+        loading="lazy"
+      />
+    );
   if (kind === 'concord') return <ConcordArt />;
   if (kind === 'douglass-final') return <FinalArt chapter={11} />;
   if (kind === 'douglass-next') return <NextDouglassArt />;
@@ -163,6 +173,17 @@ export default function CourseHub() {
       detail: '4 acts · 72 study questions',
       completed: concord.debates.length,
       total: 4,
+    },
+    {
+      id: 'wild' as const,
+      href: '#into-the-wild',
+      eyebrow: 'Jon Krakauer · Narrative nonfiction',
+      name: 'Into the Wild',
+      subtitle: 'Trailhead',
+      genre: 'Exploration + evidence puzzles',
+      detail: '18 chapters + epilogue',
+      completed: completedCount(readWildSave()),
+      total: 19,
     },
   ];
   return (

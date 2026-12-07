@@ -4,6 +4,12 @@ A browser game collection for Dual Credit English Language Arts III. The launch 
 
 **[Play the collection](https://caleb-guyer.github.io/dual-credit-ela-iii/)**
 
+## Into the Wild · Trailhead
+
+[Play the expedition](https://caleb-guyer.github.io/dual-credit-ela-iii/#into-the-wild). Follow Jon Krakauer’s book through **all 18 chapters and the epilogue** as a field investigator. Walk through illustrated landscapes, gather 57 field notes and try each chapter’s hands-on activity. Reassemble timelines, plot routes, frame sketches and sort witness accounts. Connect the evidence on a case board, make an interpretation and finish each chapter with a three-question review. The 57 review questions include feedback and can be retaken. The field journal preserves collected evidence, latest answers and best scores on the current browser.
+
+Use A/D or the arrow keys to walk and E to inspect. Touch players can tap the scenery and markers or use the movement buttons. The named field-site buttons also give direct access to every clue. Any chapter can be opened from chapter select. Sound is optional.
+
 **New: [One Night in Concord · Civil Disobedience](https://caleb-guyer.github.io/dual-credit-ela-iii/#concord)**
 
 ## One Night in Concord

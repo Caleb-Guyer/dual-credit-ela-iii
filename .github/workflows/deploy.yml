@@ -35,6 +35,13 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps ${{ matrix.project == 'standard' && '--only-shell' || '--no-shell' }} chromium
       - run: npm run test:e2e -- --project=${{ matrix.project }} --max-failures=1
+      - name: Save expedition previews
+        if: success() && matrix.project == 'standard'
+        uses: actions/upload-artifact@v4
+        with:
+          name: into-the-wild-previews
+          path: test-results/wild-preview/
+          retention-days: 7
       - name: Save browser diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v4

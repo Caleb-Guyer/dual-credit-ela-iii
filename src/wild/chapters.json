@@ -1,0 +1,1312 @@
+[
+  {
+    "number": 1,
+    "title": "The Alaska Interior",
+    "place": "Outside Fairbanks, Alaska",
+    "time": "April 28, 1992",
+    "scene": "road",
+    "intro": "At daybreak, an electrician named Jim Gallien picks up a hitchhiker who introduces himself as Alex. Gallien has the length of one truck ride to find out what this young stranger means to do.",
+    "clues": [
+      {
+        "name": "The light pack",
+        "icon": "pack",
+        "tag": "Preparedness gap",
+        "text": "Alex says he wants to spend months in the backcountry. Gallien, an experienced outdoorsman, notices how little the pack weighs and how little food Alex has brought."
+      },
+      {
+        "name": "Borrowed boots",
+        "icon": "boot",
+        "tag": "Help accepted",
+        "text": "Gallien offers to drive on to Anchorage and buy him better equipment. Alex turns down the detour but takes a pair of work boots and some of Gallien’s lunch."
+      },
+      {
+        "name": "The trailhead photo",
+        "icon": "camera",
+        "tag": "Witness’s prediction",
+        "text": "Alex hands over his camera and Gallien takes his picture at the Stampede Trail. Driving away, Gallien considers telling the troopers, then decides the young man will come back out when he gets hungry."
+      }
+    ],
+    "challenge": {
+      "prompt": "File the claim Gallien could support from his own experience.",
+      "options": [
+        "Alex stayed out much longer than he had planned.",
+        "Alex carried supplies Gallien considered inadequate.",
+        "Alex chose this trail because he knew where it ended."
+      ],
+      "answer": 1,
+      "why": "Gallien saw the pack and talked with Alex. His firsthand knowledge of the trip ends at the drop-off."
+    },
+    "questions": [
+      {
+        "prompt": "Which offer does Alex accept?",
+        "options": [
+          "A ride to an outfitter in Anchorage",
+          "A guide for the first days on the trail",
+          "Work boots and part of Gallien’s lunch"
+        ],
+        "answer": 2,
+        "why": "The boots and food go with Alex. The proposed shopping trip would have delayed his departure."
+      },
+      {
+        "prompt": "Why does Gallien drive on without alerting the troopers?",
+        "options": [
+          "He expects hunger to bring Alex back to the road.",
+          "He thinks a ranger is waiting for Alex on the trail.",
+          "He believes Alex’s family is tracking the trip."
+        ],
+        "answer": 0,
+        "why": "Gallien imagines Alex getting uncomfortable and turning back under his own power."
+      },
+      {
+        "prompt": "What does opening with Gallien let readers experience?",
+        "options": [
+          "A family member’s view of Chris’s childhood",
+          "The uncertainty of meeting Alex as a stranger",
+          "Alex’s private thoughts after entering the woods"
+        ],
+        "answer": 1,
+        "why": "The name Alex and the contents of the pack are early clues. Like the driver, the reader has to work with partial information."
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "The Stampede Trail",
+    "place": "Bus 142, Alaska",
+    "time": "September 1992",
+    "scene": "bus",
+    "intro": "In early September, several travelers reach an old Fairbanks bus in the Alaska interior. A handwritten appeal for help is attached outside, and the person who wrote it can no longer answer.",
+    "clues": [
+      {
+        "name": "Bus 142",
+        "icon": "bus",
+        "tag": "Repurposed shelter",
+        "text": "A construction crew once used the converted transit bus for shelter during a road project. After the project ended, the bus stayed behind and people traveling the trail used it."
+      },
+      {
+        "name": "The appeal for help",
+        "icon": "note",
+        "tag": "Call for rescue",
+        "text": "The writer says he is weak, needs help, and has stepped out to gather berries. Hunters discover a body inside the bus and arrange for word to reach the authorities."
+      },
+      {
+        "name": "The evidence bag",
+        "icon": "film",
+        "tag": "Unresolved cause",
+        "text": "Film and a brief journal survive, but investigators lack official identification. The autopsy points to starvation as the probable cause of death and leaves open what first made the traveler too weak to get food."
+      }
+    ],
+    "challenge": {
+      "prompt": "Give the bus its correct place in the timeline.",
+      "options": [
+        "Road-crew lodging, then trail shelter, then discovery site",
+        "Trail shelter, then discovery site, then road-crew lodging",
+        "Discovery site, then trail shelter, then road-crew lodging"
+      ],
+      "answer": 0,
+      "why": "The road project explains why a city bus already stood in the woods when Chris reached it."
+    },
+    "questions": [
+      {
+        "prompt": "What does the note ask the next visitor to do?",
+        "options": [
+          "Deliver the writer’s film to his family",
+          "Help the sick traveler who wrote it",
+          "Return the bus to its former owner"
+        ],
+        "answer": 1,
+        "why": "The message is an SOS. The explanation about gathering berries tells a visitor why the writer might be away."
+      },
+      {
+        "prompt": "What can the autopsy establish at this point in the book?",
+        "options": [
+          "The precise plant responsible for the illness",
+          "The date the traveler decided to stop walking",
+          "Starvation was the probable cause of death"
+        ],
+        "answer": 2,
+        "why": "The examination gives investigators a probable cause while the chain of events leading to it remains unresolved."
+      },
+      {
+        "prompt": "Once the ending is known, what question drives the story?",
+        "options": [
+          "What brought this person here, and what happened to him?",
+          "Will the road crew finish its construction project?",
+          "Which hunter will be first to find the missing bus?"
+        ],
+        "answer": 0,
+        "why": "By revealing the death early, Krakauer turns the rest of the narrative into a reconstruction."
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Carthage",
+    "place": "Carthage, South Dakota",
+    "time": "1990, recalled in 1992",
+    "scene": "town",
+    "intro": "In a South Dakota bar, Wayne Westerberg remembers a young man he first picked up during a Montana harvest. In Carthage, that hitchhiker found a job, a bed and an address he would keep using.",
+    "clues": [
+      {
+        "name": "The grain elevator",
+        "icon": "grain",
+        "tag": "Interrupted employment",
+        "text": "Westerberg gave Alex demanding work at his grain elevator and watched him finish the dirtiest jobs. When Westerberg went to jail over an illegal satellite-TV scheme, the work dried up and Alex left."
+      },
+      {
+        "name": "An inscribed Tolstoy",
+        "icon": "book",
+        "tag": "Chosen home",
+        "text": "Alex gave Westerberg his copy of War and Peace before leaving. He kept in touch and had his mail sent to Carthage, making this brief stop a kind of home."
+      },
+      {
+        "name": "The graduation account",
+        "icon": "letter",
+        "tag": "Financial renunciation",
+        "text": "Earlier in 1990, Chris McCandless graduated from Emory and gave more than $24,000 left in his college fund to Oxfam America. As he left his old life, he took the name Alexander Supertramp."
+      }
+    ],
+    "challenge": {
+      "prompt": "Choose the object that best explains why Carthage mattered after the job ended.",
+      "options": [
+        "Chris’s Emory diploma and graduation photos",
+        "The equipment used in the satellite-TV case",
+        "The book Chris inscribed for Westerberg"
+      ],
+      "answer": 2,
+      "why": "A personal gift and the correspondence that followed record a friendship that outlasted the job."
+    },
+    "questions": [
+      {
+        "prompt": "Why does Alex leave his first Carthage job?",
+        "options": [
+          "Westerberg’s jail term removes the source of work.",
+          "He has earned enough to buy a grain elevator.",
+          "Westerberg catches him working under an alias."
+        ],
+        "answer": 0,
+        "why": "The owner’s legal trouble interrupts the work and sends Alex back on the road sooner than expected."
+      },
+      {
+        "prompt": "How does the college fund change our view of the traveler?",
+        "options": [
+          "It reveals that his family paid for the entire journey.",
+          "It shows that he arrived in Carthage seeking a degree.",
+          "It shows that giving up financial security was a choice."
+        ],
+        "answer": 2,
+        "why": "The donation redirects money that could have supported his own future."
+      },
+      {
+        "prompt": "Why move from Westerberg’s memories back to graduation?",
+        "options": [
+          "To establish that Westerberg knew the family at Emory",
+          "To place the traveler called Alex beside his earlier life as Chris",
+          "To show where Alex first found a job on the harvest"
+        ],
+        "answer": 1,
+        "why": "The flashback lets the reader see the distance between the recent graduate and the person who turns up in Carthage."
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Detrital Wash",
+    "place": "Lake Mead and the lower Colorado",
+    "time": "1990–1991",
+    "scene": "desert",
+    "intro": "Park rangers investigating plants at Lake Mead come across a yellow Datsun under a tarp. Start with the abandoned car and trace how Chris’s journey continued on foot, with strangers, and by canoe.",
+    "clues": [
+      {
+        "name": "The wet engine",
+        "icon": "car",
+        "tag": "Possessions abandoned",
+        "text": "A flash flood soaked the Datsun’s engine, and Chris drained the battery trying to start it. He hid the car, burned his remaining cash, and recorded the episode in a journal and photo album."
+      },
+      {
+        "name": "A ride from Jan",
+        "icon": "postcard",
+        "tag": "Roadside friendship",
+        "text": "In northern California, Jan Burres and her partner Bob picked Chris up while he was traveling up the coast. He continued writing to Jan, leaving another trail for Krakauer to follow."
+      },
+      {
+        "name": "The canoe journal",
+        "icon": "canoe",
+        "tag": "Changing waterways",
+        "text": "Chris bought a canoe and followed the Colorado toward Mexico. The southern waterways confused him, and duck hunters helped him reach the Gulf of California. He eventually abandoned the canoe and returned north."
+      }
+    ],
+    "challenge": {
+      "prompt": "A report claims the flood swept the car away. Which correction fits the evidence?",
+      "options": [
+        "Chris sold the flooded car to pay for the canoe.",
+        "Chris left the stalled car behind and rangers later found it.",
+        "Jan towed the damaged car to northern California."
+      ],
+      "answer": 1,
+      "why": "The rangers’ find and Chris’s account describe the same vehicle at the wash after the flood."
+    },
+    "questions": [
+      {
+        "prompt": "Which journey takes Chris across the Mexican border?",
+        "options": [
+          "The drive in his yellow Datsun",
+          "His hitchhiking trip with Jan and Bob",
+          "His trip down the Colorado by canoe"
+        ],
+        "answer": 2,
+        "why": "He crosses into Mexico while following the lower river system toward the Gulf of California."
+      },
+      {
+        "prompt": "What do the duck hunters add to the account of the canoe trip?",
+        "options": [
+          "Evidence that Chris sometimes needed local knowledge",
+          "Evidence that Chris hired a guide before setting out",
+          "Evidence that Chris had already explored the delta"
+        ],
+        "answer": 0,
+        "why": "When the waterways become confusing, other people help him find his way through."
+      },
+      {
+        "prompt": "How can Krakauer describe the burning of the cash?",
+        "options": [
+          "The rangers witnessed it while surveying plants.",
+          "Chris recorded it in the journal and photo album.",
+          "Jan and Bob photographed the fire beside the car."
+        ],
+        "answer": 1,
+        "why": "Chris’s own record preserves a moment that occurred before he met Jan and Bob."
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Bullhead City",
+    "place": "Bullhead City and the Slabs",
+    "time": "Autumn–winter 1991",
+    "scene": "town",
+    "intro": "For a stretch in Bullhead City, Arizona, Chris has regular shifts and a bank account. The coworkers who see him at the grill and the people who later see him at a desert market remember strikingly different sides of him.",
+    "clues": [
+      {
+        "name": "The time clock",
+        "icon": "clock",
+        "tag": "Working identity",
+        "text": "Chris works at McDonald’s under his real name. A coworker remembers his deliberate pace at the grill, while Chris keeps his living situation largely to himself."
+      },
+      {
+        "name": "Charlie’s trailer",
+        "icon": "trailer",
+        "tag": "Borrowed lodging",
+        "text": "An older local named Charlie shows Chris an empty trailer where he can stay. Later, after exchanging letters with Jan Burres, Chris leaves Bullhead City and turns up at her camp."
+      },
+      {
+        "name": "The paperback stand",
+        "icon": "book",
+        "tag": "Literary enthusiasm",
+        "text": "At the Slabs near Niland, California, Chris helps Jan run her flea-market table. He organizes the books and pitches Jack London to shoppers while training for the Alaska trip."
+      }
+    ],
+    "challenge": {
+      "prompt": "Give an editor the best evidence for a more sociable portrait of Chris.",
+      "options": [
+        "Jan remembers him talking shoppers into reading London.",
+        "A coworker remembers the speed of his work at the grill.",
+        "Charlie recalls the place where Chris stayed at night."
+      ],
+      "answer": 0,
+      "why": "At the book table, Chris shares his enthusiasm with strangers and takes an active part in the market."
+    },
+    "questions": [
+      {
+        "prompt": "What makes the Bullhead City job unusual for this stage of his travels?",
+        "options": [
+          "He owns the restaurant where he works.",
+          "He takes a conventional job under his real name.",
+          "He and Westerberg set up a bookshop together."
+        ],
+        "answer": 1,
+        "why": "The steady job and use of his own name briefly put Chris back into everyday working life."
+      },
+      {
+        "prompt": "What connects Jan’s market stall to the Alaska journey?",
+        "options": [
+          "Chris sells the maps his parents mailed him.",
+          "Jan introduces Chris to people who live on the Stampede Trail.",
+          "Chris champions a writer whose northern adventures he admires."
+        ],
+        "answer": 2,
+        "why": "His enthusiasm for Jack London shows how reading feeds his imagination about the North."
+      },
+      {
+        "prompt": "Why interview both coworkers and Jan?",
+        "options": [
+          "Each sees Chris in a setting that brings out different behavior.",
+          "They can each supply the whole itinerary of his trip.",
+          "Each witnessed the same day and remembers its ending differently."
+        ],
+        "answer": 0,
+        "why": "A restaurant shift and a shared book stall give people different opportunities to know him."
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Anza-Borrego",
+    "place": "Near the Salton Sea, California",
+    "time": "1992 and its aftermath",
+    "scene": "desert",
+    "intro": "A ride near the Salton Sea introduces Chris to an older widower whom Krakauer calls Ronald Franz. Their friendship leaves two records, a belt that Chris carves and a letter that changes where Franz lives.",
+    "clues": [
+      {
+        "name": "The leather belt",
+        "icon": "belt",
+        "tag": "Learning a craft",
+        "text": "Franz teaches Chris to work leather. Chris carves pictures of his travels into a belt, turning a skill learned from a friend into a record of his independence."
+      },
+      {
+        "name": "A grandfather’s offer",
+        "icon": "truck",
+        "tag": "Deferred kinship",
+        "text": "Franz has lost his wife and son. On one of their drives, he asks to adopt Chris as his grandson, and Chris puts the conversation off until after Alaska."
+      },
+      {
+        "name": "The camper",
+        "icon": "camper",
+        "tag": "Advice acted on",
+        "text": "In a letter, Chris urges Franz to leave his routines and travel. Franz puts his things in storage and moves to Chris’s old campsite, where he waits for a reunion. He is devastated when he learns of Chris’s death."
+      }
+    ],
+    "challenge": {
+      "prompt": "Which pair of details shows an exchange going both ways?",
+      "options": [
+        "Franz gives Chris rides and offers to adopt him.",
+        "Chris travels north and postpones the adoption talk.",
+        "Franz teaches leatherwork and Chris inspires Franz to move."
+      ],
+      "answer": 2,
+      "why": "Each man changes something the other actually does, from making the belt to changing homes."
+    },
+    "questions": [
+      {
+        "prompt": "What does Chris do when Franz asks to adopt him?",
+        "options": [
+          "He postpones the conversation until his return.",
+          "He immediately accepts and changes his surname.",
+          "He asks Westerberg to make the decision for him."
+        ],
+        "answer": 0,
+        "why": "The answer defers a lasting commitment while leaving Franz with the possibility of a reunion."
+      },
+      {
+        "prompt": "What makes Franz’s move to the campsite bittersweet?",
+        "options": [
+          "He camps there so he can sell the belt Chris made.",
+          "He tries a different life while waiting for a friend who will never return.",
+          "He leaves only because he promised to guide Chris to Alaska."
+        ],
+        "answer": 1,
+        "why": "Chris’s advice leads to a real change in Franz’s life, but the reunion he hopes for never happens."
+      },
+      {
+        "prompt": "What does Chris’s letter contribute that Franz’s recollection alone cannot?",
+        "options": [
+          "Independent proof of every event on Chris’s route",
+          "A record of how the entire town received Chris",
+          "Chris’s own written argument for changing one’s life"
+        ],
+        "answer": 2,
+        "why": "The letter lets readers examine the appeal Chris made and compare it with the effect Franz describes."
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Carthage",
+    "place": "Carthage, South Dakota",
+    "time": "March–April 1992",
+    "scene": "town",
+    "intro": "Chris returns to Westerberg’s grain elevator to earn money for Alaska. He wants to be north by the end of April and tells Wayne he will be back in time for the autumn harvest.",
+    "clues": [
+      {
+        "name": "A harvest promise",
+        "icon": "grain",
+        "tag": "Expected return",
+        "text": "Chris takes on the jobs other hands avoid and saves his wages for gear. Months later, after his death, Westerberg is still short a worker he had counted on seeing again."
+      },
+      {
+        "name": "Gail’s supper table",
+        "icon": "bowl",
+        "tag": "Family affection",
+        "text": "Gail Borah often invites Chris to supper, and he sometimes cooks for the group. He talks warmly about his sister Carine even as he keeps his distance from his parents."
+      },
+      {
+        "name": "The farewell postcards",
+        "icon": "postcard",
+        "tag": "Possible final goodbye",
+        "text": "Chris plays piano on his last night in town and cries when he says goodbye to Gail. Later he mails farewells from Alaska that acknowledge he might die on the trip."
+      }
+    ],
+    "challenge": {
+      "prompt": "Your notes say Chris left because nobody wanted him in Carthage. Which detail calls for a rewrite?",
+      "options": [
+        "Chris hoped to reach Alaska before May.",
+        "Wayne expected his help again at the autumn harvest.",
+        "Chris planned to spend his wages on new gear."
+      ],
+      "answer": 1,
+      "why": "Wayne counted on Chris coming back. The decision to go north was Chris’s own."
+    },
+    "questions": [
+      {
+        "prompt": "Why does Chris work for Westerberg again that spring?",
+        "options": [
+          "To buy back the Datsun from the rangers",
+          "To bring Carine out to South Dakota",
+          "To raise money for the Alaska trip"
+        ],
+        "answer": 2,
+        "why": "He has a departure date in mind and uses the jobs in Carthage to finance the next stage."
+      },
+      {
+        "prompt": "Which memory complicates the idea that Chris rejected every family tie?",
+        "options": [
+          "He speaks fondly of Carine during meals with Gail.",
+          "He wants to reach Fairbanks by the end of April.",
+          "He takes on the dirty jobs at the elevator."
+        ],
+        "answer": 0,
+        "why": "Gail’s account preserves affection for his sister alongside conflict with his parents."
+      },
+      {
+        "prompt": "Read the harvest promise beside the farewell postcards. What do they support?",
+        "options": [
+          "Chris secretly planned to settle permanently in Carthage.",
+          "He imagined a return while recognizing he might never come back.",
+          "His friends had already agreed to join him on the trail."
+        ],
+        "answer": 1,
+        "why": "The earlier promise and later messages capture different expectations about the same journey."
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Alaska",
+    "place": "Alaska, across several expeditions",
+    "time": "1970s–1990s",
+    "scene": "mountain",
+    "intro": "After Krakauer writes about Chris for Outside magazine, readers send sharp judgments about the young traveler. To test those judgments, Krakauer opens three other Alaskan case files.",
+    "clues": [
+      {
+        "name": "Rosellini’s experiment",
+        "icon": "shelter",
+        "tag": "Testing self-sufficiency",
+        "text": "Gene Rosellini spent years near Cordova testing whether he could live using tools and methods from earlier human societies. He eventually judged his own experiment a failure."
+      },
+      {
+        "name": "Waterman’s climb",
+        "icon": "peak",
+        "tag": "Climbing experience",
+        "text": "John Mallon Waterman completed an extraordinary solo ascent of Mount Hunter. He later disappeared on Denali, a history that challenges any assumption that everyone lost in Alaska lacked experience."
+      },
+      {
+        "name": "McCunn’s pickup",
+        "icon": "plane",
+        "tag": "Unarranged return",
+        "text": "Photographer Carl McCunn flew to a remote lake with supplies but failed to secure a return flight. His journal records the cost of assuming a plane would come back for him."
+      }
+    ],
+    "challenge": {
+      "prompt": "A reader blames all three expeditions on inexperience. Which exhibit most directly challenges that claim?",
+      "options": [
+        "Waterman’s successful solo climb of Mount Hunter",
+        "McCunn’s plan to photograph wildlife",
+        "Rosellini’s conclusion about his experiment"
+      ],
+      "answer": 0,
+      "why": "Mount Hunter supplies specific evidence of Waterman’s considerable mountaineering experience."
+    },
+    "questions": [
+      {
+        "prompt": "Whose isolation began as a long experiment in how people once lived?",
+        "options": ["Carl McCunn’s", "Gene Rosellini’s", "John Waterman’s"],
+        "answer": 1,
+        "why": "Rosellini tested an idea about human self-sufficiency. Waterman pursued difficult climbs and McCunn traveled to photograph wildlife."
+      },
+      {
+        "prompt": "Which practical assumption matters most in McCunn’s case?",
+        "options": [
+          "That Rosellini could lend him tools",
+          "That a summer climb would take a single day",
+          "That someone would fly him out of his camp"
+        ],
+        "answer": 2,
+        "why": "His outward flight did not guarantee a pickup. He realized too late what he had left unarranged."
+      },
+      {
+        "prompt": "Why interrupt Chris’s story with these three accounts?",
+        "options": [
+          "To weigh public judgments against cases with different motives and evidence",
+          "To trace the exact route Chris learned from earlier explorers",
+          "To identify the three people who knew Chris best in Alaska"
+        ],
+        "answer": 0,
+        "why": "The portraits give readers comparisons they can test. A common setting alone cannot explain each person’s choices."
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Davis Gulch",
+    "place": "Davis Gulch, Utah",
+    "time": "1934–1935",
+    "scene": "river",
+    "intro": "Krakauer turns back nearly sixty years to Everett Ruess, a young artist who traveled the Southwest with pack animals. His last letters reach home in 1934, but Ruess disappears in Utah’s canyon country.",
+    "clues": [
+      {
+        "name": "Letters from the road",
+        "icon": "letter",
+        "tag": "Travel in writing",
+        "text": "Ruess writes to family and friends about beauty, danger and his need to keep traveling. Krakauer places those letters beside Chris’s writing so readers can hear how each man understood the pull of the road."
+      },
+      {
+        "name": "A name in stone",
+        "icon": "stone",
+        "tag": "Literary alias",
+        "text": "The name Nemo appears carved in the sandstone at Davis Gulch. Ruess’s father linked the name to Captain Nemo in Jules Verne, giving readers a literary parallel to Chris’s habit of renaming himself."
+      },
+      {
+        "name": "Two waiting burros",
+        "icon": "hoof",
+        "tag": "Uncertain fate",
+        "text": "Searchers find Ruess’s two burros in a makeshift corral, but the search fails to establish what became of him. Krakauer records competing explanations, including a theory that Ruess drowned."
+      }
+    ],
+    "challenge": {
+      "prompt": "Sort the file before it goes to print. Which sentence reports a discovery?",
+      "options": [
+        "Ruess crossed the river to live under a new name.",
+        "Ruess died trying to swim the San Juan River.",
+        "Searchers found his pack animals in Davis Gulch."
+      ],
+      "answer": 2,
+      "why": "The burros were observed. The proposed routes after Davis Gulch are reconstructions."
+    },
+    "questions": [
+      {
+        "prompt": "What does Nemo connect in this chapter?",
+        "options": [
+          "The name of Chris’s canoe and Ruess’s favorite trail",
+          "A canyon inscription and a possible literary influence on Ruess",
+          "The name of Ruess’s burro and the pilot who searched for him"
+        ],
+        "answer": 1,
+        "why": "Ruess’s father suggested Jules Verne’s Captain Nemo as a source for the name in the sandstone."
+      },
+      {
+        "prompt": "What do Ruess’s letters add to the comparison with Chris?",
+        "options": [
+          "Both describe what solitary travel means to them in their own words.",
+          "Both set out a plan for the same Alaskan expedition.",
+          "Both document an agreement to cut off all contact with family."
+        ],
+        "answer": 0,
+        "why": "The writing gives Krakauer evidence about motive, while the fact that Ruess wrote home also preserves a difference between the two."
+      },
+      {
+        "prompt": "How should an investigator present the drowning theory at the end of the chapter?",
+        "options": [
+          "As a fact proved by the animals in the corral",
+          "As an event described in Ruess’s last letter",
+          "As one proposed explanation for an unresolved disappearance"
+        ],
+        "answer": 2,
+        "why": "The chapter preserves the uncertainty that remains after interviews and physical traces are examined."
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Fairbanks",
+    "place": "Fairbanks, Alaska",
+    "time": "September 1992",
+    "scene": "town",
+    "intro": "A newspaper carries the story of an unidentified young man found in a bus. Three people in three places each recognize a different part of his life.",
+    "clues": [
+      {
+        "name": "The last ride",
+        "icon": "truck",
+        "tag": "Mistaken hometown",
+        "text": "Jim Gallien recognizes the hitchhiker from the news. He remembers that Alex said he came from South Dakota, so an honest witness sends investigators looking in the wrong state."
+      },
+      {
+        "name": "The second form",
+        "icon": "paper",
+        "tag": "Verified identity",
+        "text": "A radio report reaches Wayne Westerberg's harvest crew. Among the grain elevator's tax forms, Wayne finds one that Chris signed with his legal name and Social Security number."
+      },
+      {
+        "name": "The faxed portrait",
+        "icon": "photo",
+        "tag": "Family recognition",
+        "text": "In Virginia, Sam McCandless recognizes his half brother in a photograph sent from Fairbanks. He and his wife drive to Maryland to tell Walt and Billie."
+      }
+    ],
+    "challenge": {
+      "prompt": "Two callers remember a traveler called Alex. Which lead could investigators check against an independent record?",
+      "options": [
+        "Gallien's memory of Alex's home state",
+        "The name and number on the employment form",
+        "The radio announcer's description of the bus"
+      ],
+      "answer": 1,
+      "why": "Investigators could trace the information Chris had entered for payroll. It led them to Virginia."
+    },
+    "questions": [
+      {
+        "prompt": "Who connects the name Chris McCandless to work in Carthage?",
+        "options": [
+          "His half brother Sam",
+          "The driver Jim Gallien",
+          "His employer Wayne Westerberg"
+        ],
+        "answer": 2,
+        "why": "Wayne kept the forms Chris filled out at his grain elevator."
+      },
+      {
+        "prompt": "Why does Gallien's accurate memory produce a misleading lead?",
+        "options": [
+          "Chris gave him a misleading home state.",
+          "The radio station confused two missing hikers.",
+          "Gallien had met Chris's half brother instead."
+        ],
+        "answer": 0,
+        "why": "Gallien remembered the conversation correctly. Chris had described himself as being from South Dakota."
+      },
+      {
+        "prompt": "What changes when Sam recognizes the face in the photograph?",
+        "options": [
+          "The eyewitness accounts become unnecessary.",
+          "The public mystery becomes news one family must hear.",
+          "The photograph reveals why Chris went to Alaska."
+        ],
+        "answer": 1,
+        "why": "Krakauer follows Sam from the police station toward his parents, shifting attention to what identification costs the family."
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Chesapeake Beach",
+    "place": "Chesapeake Beach, Maryland",
+    "time": "Autumn 1992, looking back",
+    "scene": "home",
+    "intro": "At their Maryland home, Walt and Billie remember the boy they raised. A cross-country team and a night on the streets of Washington, D.C., add two very different portraits of the same teenager.",
+    "clues": [
+      {
+        "name": "Family expeditions",
+        "icon": "mountain",
+        "tag": "Early ambition",
+        "text": "The McCandless family spent time hiking together. Walt remembers a young Chris eager to keep climbing after his father decided they should turn back."
+      },
+      {
+        "name": "An unmarked course",
+        "icon": "shoe",
+        "tag": "Shared uncertainty",
+        "text": "As cross-country captain, Chris led teammates off familiar routes and challenged them to find their way back. Getting lost on purpose turned a practice run into a test the team shared."
+      },
+      {
+        "name": "Dinner in Washington",
+        "icon": "meal",
+        "tag": "Practical compassion",
+        "text": "Chris spent some evenings taking food to people living on the streets of Washington. People who knew him as a teenager saw him act on his anger about poverty."
+      }
+    ],
+    "challenge": {
+      "prompt": "Which pair of memories best supports a profile of Chris as both a risk-taker and a caregiver?",
+      "options": [
+        "The family address and Walt's career",
+        "Two accounts of the same team run",
+        "The improvised runs and the meals he shared"
+      ],
+      "answer": 2,
+      "why": "The runs show his taste for uncertainty. Bringing food to strangers shows where he directed his concern."
+    },
+    "questions": [
+      {
+        "prompt": "What did Chris sometimes ask his cross-country teammates to do?",
+        "options": [
+          "Find their way back from unfamiliar ground",
+          "Train alone over the entire summer",
+          "Keep their routes secret from one another"
+        ],
+        "answer": 0,
+        "why": "He made uncertainty part of a team exercise."
+      },
+      {
+        "prompt": "What does Walt's hiking memory suggest about an interest Chris later pursued alone?",
+        "options": [
+          "It appeared for the first time after college.",
+          "It had roots in time he spent with his family.",
+          "Walt expected him to become a professional climber."
+        ],
+        "answer": 1,
+        "why": "Family outings gave him early experience outdoors and an occasion to test his limits."
+      },
+      {
+        "prompt": "What does the Washington episode add to the team's memories?",
+        "options": [
+          "A second account of the same race",
+          "A date for his last visit to his parents",
+          "An example of how he treated people outside his circle"
+        ],
+        "answer": 2,
+        "why": "Giving food to strangers shows a part of his life that athletic memories alone would miss."
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Annandale",
+    "place": "Annandale, Virginia",
+    "time": "1986–1990",
+    "scene": "road",
+    "intro": "Before Emory, Chris takes a long drive west. He returns with knowledge of his father's past that his parents do not realize he has learned.",
+    "clues": [
+      {
+        "name": "Graduation telescope",
+        "icon": "telescope",
+        "tag": "A son's gratitude",
+        "text": "When Chris finishes high school, he gives Walt a telescope and thanks him. That gift records affection at the very moment Chris is preparing to go away."
+      },
+      {
+        "name": "The California visit",
+        "icon": "house",
+        "tag": "Broken trust",
+        "text": "In California, Chris learns that Walt continued a relationship with his first wife after starting a family with Billie. He keeps the discovery from his parents, leaving them little way to explain his growing anger."
+      },
+      {
+        "name": "The college paper",
+        "icon": "paper",
+        "tag": "Public convictions",
+        "text": "At Emory, Chris writes forcefully about public issues in the student newspaper. As his public voice grows, he shares less of his private life with his parents and eventually leaves after graduation."
+      }
+    ],
+    "challenge": {
+      "prompt": "Where does the California discovery belong on the family timeline?",
+      "options": [
+        "After the high-school graduation gift, before the break after Emory",
+        "During Chris's final weeks in Alaska",
+        "After Walt and Billie visit the bus"
+      ],
+      "answer": 0,
+      "why": "The western trip preceded his first semester at Emory. His family only later understood what he had learned."
+    },
+    "questions": [
+      {
+        "prompt": "What family history does Chris uncover on his trip?",
+        "options": [
+          "Walt once studied at Emory under another name.",
+          "Walt's relationships with his two families overlapped.",
+          "Walt and Billie had already sold the Virginia house."
+        ],
+        "answer": 1,
+        "why": "Chris learns about the overlap in California and takes the secrecy personally."
+      },
+      {
+        "prompt": "Why is the telescope a significant detail?",
+        "options": [
+          "Walt later uses it to search for Chris.",
+          "It explains Chris's choice of college.",
+          "It shows that affection preceded the estrangement."
+        ],
+        "answer": 2,
+        "why": "The graduation gift makes the later distance more painful and helps the reader see change over time."
+      },
+      {
+        "prompt": "Which contrast makes Chris's college years especially revealing?",
+        "options": [
+          "He voices convictions in print while withholding family grievances at home.",
+          "He abandons his studies while preparing to run for office.",
+          "He moves west while sending home detailed accounts of his trip."
+        ],
+        "answer": 0,
+        "why": "His newspaper work and his silence at home show how differently he communicates in those two settings."
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Virginia Beach",
+    "place": "Virginia Beach, Virginia",
+    "time": "After September 1992",
+    "scene": "coast",
+    "intro": "With the family dog nearby, Carine talks about the brother who once confided in her. Then she remembers the evening her husband came home early with news from Alaska.",
+    "clues": [
+      {
+        "name": "Buck",
+        "icon": "paw",
+        "tag": "An imagined companion",
+        "text": "Chris loved the family dog. Carine wonders whether having Buck along might have changed the risks Chris took for himself."
+      },
+      {
+        "name": "A sister's knapsack",
+        "icon": "bag",
+        "tag": "A sister's return",
+        "text": "Carine and Sam travel to Alaska to collect their brother's belongings and ashes. Carine carries the ashes home in her knapsack."
+      },
+      {
+        "name": "The developed film",
+        "icon": "camera",
+        "tag": "A mother's witness",
+        "text": "Back in Maryland, Billie looks through photographs from Chris's last weeks. The pictures allow his mother to see where he was, even as she struggles to understand his choices."
+      }
+    ],
+    "challenge": {
+      "prompt": "You are labeling Carine's memories for an exhibit. Which label belongs beside Buck?",
+      "options": [
+        "Witness to the Alaska trip",
+        "Gift delivered to the bus",
+        "A possibility Carine imagines afterward"
+      ],
+      "answer": 2,
+      "why": "Buck stayed home. Carine is wondering how responsibility for another life might have changed her brother's decisions."
+    },
+    "questions": [
+      {
+        "prompt": "Who goes to Alaska with Carine to bring Chris home?",
+        "options": ["Sam, her half brother", "Wayne, Chris's employer", "Walt, her father"],
+        "answer": 0,
+        "why": "Carine and Sam collect Chris's possessions in Fairbanks and his ashes in Anchorage."
+      },
+      {
+        "prompt": "What can a photograph from Chris's film give Billie?",
+        "options": [
+          "A complete account of his reasons for leaving",
+          "A visible trace of a place and moment she missed",
+          "A reply to questions she asked after his death"
+        ],
+        "answer": 1,
+        "why": "The photograph preserves something he saw or did. His mother must still live with unanswered questions."
+      },
+      {
+        "prompt": "Why tell the journey home from Carine's perspective?",
+        "options": [
+          "She had kept his Alaska itinerary.",
+          "She was the last person to see his camp.",
+          "Her actions show how his solitary journey affected others."
+        ],
+        "answer": 2,
+        "why": "Carrying her brother's ashes gives the family consequences of his absence a physical form."
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "title": "The Stikine Ice Cap",
+    "place": "Southeast Alaska",
+    "time": "Spring 1977",
+    "scene": "mountain",
+    "intro": "The first-person voice changes the case. Krakauer, now telling a story about himself at twenty-three, leaves carpentry behind to attempt a solitary climb of Devils Thumb.",
+    "clues": [
+      {
+        "name": "Passage north",
+        "icon": "boat",
+        "tag": "Borrowed passage",
+        "text": "A salmon boat takes the young Krakauer to Petersburg. He hopes reaching the top of a difficult peak will give a direction to his unsettled life."
+      },
+      {
+        "name": "A plane overdue",
+        "icon": "plane",
+        "tag": "Dependence on others",
+        "text": "At camp on the ice, Krakauer waits anxiously for an arranged delivery. His supplies finally drop from the sky, a reminder of the people supporting a solo climb."
+      },
+      {
+        "name": "The first retreat",
+        "icon": "ice",
+        "tag": "Physical limits",
+        "text": "On the steep face, the ice thins until Krakauer cannot continue safely. He has to reverse the ground he worked so hard to climb."
+      }
+    ],
+    "challenge": {
+      "prompt": "You find a note about a delayed supply flight and an attempt on Devils Thumb. Whose timeline does it fit?",
+      "options": [
+        "Chris at the Fairbanks bus in 1992",
+        "Krakauer on the Stikine Ice Cap in 1977",
+        "Walt visiting Alaska in the epilogue"
+      ],
+      "answer": 1,
+      "why": "Krakauer interrupts the McCandless investigation to examine a risk he once chose for himself."
+    },
+    "questions": [
+      {
+        "prompt": "What first brings Krakauer to Petersburg?",
+        "options": ["A helicopter assignment", "A ride on a salmon boat", "A bus from Fairbanks"],
+        "answer": 1,
+        "why": "He traveled north by sea before crossing the ice toward Devils Thumb."
+      },
+      {
+        "prompt": "Why does Krakauer retreat during this chapter?",
+        "options": [
+          "Thin ice leaves him without a reliable way higher.",
+          "A pilot orders him to abandon the expedition.",
+          "He learns another climber has reached the summit."
+        ],
+        "answer": 0,
+        "why": "His ambition has not changed, but the surface he depends on has."
+      },
+      {
+        "prompt": "What can Krakauer provide directly in this chapter?",
+        "options": [
+          "Chris's private thoughts at the river",
+          "An eyewitness account of Chris's death",
+          "His own remembered reasons for taking a risk"
+        ],
+        "answer": 2,
+        "why": "Here the person explaining his motives is also the person who made the climb."
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "title": "The Stikine Ice Cap",
+    "place": "Devils Thumb, Alaska",
+    "time": "Spring 1977",
+    "scene": "mountain",
+    "intro": "Weather pins Krakauer in camp, where an accident damages the tent he borrowed from his father. The damaged tent brings an old family argument into the story of the climb.",
+    "clues": [
+      {
+        "name": "The burned tent",
+        "icon": "tent",
+        "tag": "Paternal expectations",
+        "text": "While cooking during the long wait, Krakauer accidentally sets part of his tent on fire. In remembering his father, he recalls the pressure to pursue a prestigious medical career."
+      },
+      {
+        "name": "Another face",
+        "icon": "peak",
+        "tag": "Revised ambition",
+        "text": "The original line defeats him, but Krakauer eventually reaches the summit by a different route. The mountain gives him a real achievement with no power to settle everything waiting for him at home."
+      },
+      {
+        "name": "Back in Boulder",
+        "icon": "hammer",
+        "tag": "Ordinary life resumes",
+        "text": "Krakauer returns to his ordinary working life. Looking back, he sees chance in his survival and questions the claim that accepting extreme risk means someone wants to die."
+      }
+    ],
+    "challenge": {
+      "prompt": "Which observation would most complicate a claim that reaching Devils Thumb fixed Krakauer's life?",
+      "options": [
+        "He followed a different line to the top.",
+        "His tent belonged to his father.",
+        "His former routines were still waiting when he returned."
+      ],
+      "answer": 2,
+      "why": "The summit resolves the climb. His return to work exposes the limits of what that victory could change."
+    },
+    "questions": [
+      {
+        "prompt": "How does Krakauer finally reach the summit?",
+        "options": [
+          "He joins a guided expedition.",
+          "He climbs a different route.",
+          "He waits for his father to join him."
+        ],
+        "answer": 1,
+        "why": "After retreating from his intended line, he changes his approach."
+      },
+      {
+        "prompt": "How does his father's influence complicate Krakauer's rebellion?",
+        "options": [
+          "He rejects medicine but still feels pressure to excel.",
+          "He climbs to qualify for medical training.",
+          "He gives up climbing to earn his father's approval."
+        ],
+        "answer": 0,
+        "why": "He challenges his father's choice of career while carrying a familiar need to prove himself."
+      },
+      {
+        "prompt": "What is the limit of Krakauer's comparison with Chris?",
+        "options": [
+          "It establishes both men had the same family history.",
+          "It establishes exactly what Chris thought on his last day.",
+          "It offers a possible motive through a similar experience."
+        ],
+        "answer": 2,
+        "why": "Krakauer knows his own younger self firsthand. The parallel helps readers consider Chris's motives while leaving room for uncertainty."
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "title": "The Alaska Interior",
+    "place": "Stampede Trail, Alaska",
+    "time": "April–July 1992",
+    "scene": "river",
+    "intro": "The investigation returns to Chris. Gaylord Stuckey drives him to Fairbanks, and Jim Gallien gives him his last ride to the trail. At first Chris can wade the Teklanika River on foot.",
+    "clues": [
+      {
+        "name": "Bus 142",
+        "icon": "bus",
+        "tag": "Shelter and routine",
+        "text": "Chris reaches an abandoned bus in early May. As thawing ground makes travel difficult, the shelter becomes his base for hunting, gathering, and reading."
+      },
+      {
+        "name": "The wasted meat",
+        "icon": "journal",
+        "tag": "Ethics of waste",
+        "text": "Chris kills a moose and struggles to preserve the meat before it spoils. His journal records his distress over having taken a life and wasted so much of it."
+      },
+      {
+        "name": "The second crossing",
+        "icon": "river",
+        "tag": "Seasonal barrier",
+        "text": "In early July, Chris packs up and heads back toward the highway. Meltwater has transformed the Teklanika into a fast, swollen river, and he turns back toward the bus."
+      }
+    ],
+    "challenge": {
+      "prompt": "A spring sketch shows Chris wading the Teklanika. What must a July version of the same scene show?",
+      "options": [
+        "A rise in the water that closes his return route",
+        "A washed-out bridge Chris had used in spring",
+        "A change of camp to the opposite bank"
+      ],
+      "answer": 0,
+      "why": "The season changes the river. His earlier crossing gave him little indication of what he would face in July."
+    },
+    "questions": [
+      {
+        "prompt": "What becomes Chris's main shelter on the Stampede Trail?",
+        "options": ["A river survey cabin", "Gallien's truck", "An abandoned bus"],
+        "answer": 2,
+        "why": "Bus 142 offers a roof and a place to return to as travel on foot gets harder."
+      },
+      {
+        "prompt": "Why does the moose episode trouble Chris?",
+        "options": [
+          "He realizes he has frightened away his only companion.",
+          "He cannot use much of the meat from the life he took.",
+          "He discovers he recorded the event on the wrong day."
+        ],
+        "answer": 1,
+        "why": "His distress about waste gives the episode a moral weight that a tally of food alone would miss."
+      },
+      {
+        "prompt": "Which action gives the strongest evidence that Chris means to leave in July?",
+        "options": [
+          "He packs and starts walking toward the highway.",
+          "He continues to keep an account of his meals.",
+          "He chooses the bus as a place to keep his books."
+        ],
+        "answer": 0,
+        "why": "The attempted return is observable behavior. Krakauer can interpret it even without knowing all the reasons behind it."
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "title": "The Stampede Trail",
+    "place": "Teklanika River, Alaska",
+    "time": "July 1993",
+    "scene": "river",
+    "intro": "A year after Chris turns back, Krakauer approaches the Teklanika with companions and a detailed map. This time the people looking at the river already know where the story ends.",
+    "clues": [
+      {
+        "name": "The survey cable",
+        "icon": "map",
+        "tag": "Unseen infrastructure",
+        "text": "Krakauer's party locates an old gauging station with a cable and basket across the river. Chris lacked their detailed map and apparently never knew the crossing existed."
+      },
+      {
+        "name": "Moose or caribou?",
+        "icon": "photo",
+        "tag": "Correcting the record",
+        "text": "Early reports suggested Chris had mistaken a caribou for a moose. His photographs settle that particular dispute and correct a claim Krakauer himself had repeated."
+      },
+      {
+        "name": "A name in the boots",
+        "icon": "boot",
+        "tag": "A stranger's kindness",
+        "text": "In the bus, Krakauer can identify Gallien's boots. A gift from the man who drove Chris to the trail still sits inside this place associated with solitude."
+      }
+    ],
+    "challenge": {
+      "prompt": "An editor doubts Chris could identify a moose. Which item should appear beside the correction?",
+      "options": [
+        "A map of the river crossing",
+        "A photograph Chris took of the animal",
+        "A recollection of the shape of the bus"
+      ],
+      "answer": 1,
+      "why": "The photograph directly tests the disputed identification and changes the account."
+    },
+    "questions": [
+      {
+        "prompt": "How does Krakauer's group cross the Teklanika?",
+        "options": [
+          "By riding in a basket on an old survey cable",
+          "By following Chris over a wooden bridge",
+          "By waiting for the river to freeze"
+        ],
+        "answer": 0,
+        "why": "The survey installation gives the group a way across that Chris apparently did not discover."
+      },
+      {
+        "prompt": "Why is the group's crossing an imperfect test of what Chris could have done?",
+        "options": [
+          "The group visits in winter.",
+          "The basket is built for the group's visit.",
+          "The group brings better information and companions."
+        ],
+        "answer": 2,
+        "why": "Their map and shared resources change what they can find and do."
+      },
+      {
+        "prompt": "What do the boots add to the scene in the bus?",
+        "options": [
+          "A timestamp for Chris's final journal entry",
+          "A physical link to kindness earlier in his trip",
+          "A route from the bus to the gauging station"
+        ],
+        "answer": 1,
+        "why": "Recognizing Gallien's gift reconnects the bus to the people who helped Chris reach it."
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "title": "The Stampede Trail",
+    "place": "Bus 142, Alaska",
+    "time": "July–August 1992",
+    "scene": "bus",
+    "intro": "Back at the bus after the failed crossing, Chris reads, gathers food, and writes in an increasingly brief journal. Those pages and a few photographs are what later readers have of his final weeks.",
+    "clues": [
+      {
+        "name": "A marked novel",
+        "icon": "book",
+        "tag": "Shared happiness",
+        "text": "In his copy of Doctor Zhivago, Chris writes beside a passage about life with others. Krakauer reads the annotation as a possible change in how Chris thought about happiness and solitude."
+      },
+      {
+        "name": "The seed entry",
+        "icon": "seed",
+        "tag": "Uncertain cause",
+        "text": "Chris records severe weakness and blames seeds he ate. Starvation was the probable cause of death. Krakauer investigates whether the seeds helped bring on that decline, a question the entry alone cannot settle."
+      },
+      {
+        "name": "The final photograph",
+        "icon": "camera",
+        "tag": "A personal goodbye",
+        "text": "Chris leaves a farewell and photographs himself holding a message. He dies in August, before anyone reaches the bus to help him."
+      }
+    ],
+    "challenge": {
+      "prompt": "Which caption accurately separates Chris's evidence from the author's proposed explanation?",
+      "options": [
+        "The journal identifies the exact chemical responsible.",
+        "A laboratory test of Chris establishes what he ate that day.",
+        "Chris associated his weakness with seeds. Their role remains uncertain."
+      ],
+      "answer": 2,
+      "why": "A person's account of symptoms is evidence. Establishing a biological cause requires evidence the journal does not provide."
+    },
+    "questions": [
+      {
+        "prompt": "What has already happened when Chris returns to the bus in July?",
+        "options": [
+          "He has spoken to the group at the survey cable.",
+          "He has tried to leave and found the river swollen.",
+          "His family has arrived in Fairbanks."
+        ],
+        "answer": 1,
+        "why": "The failed crossing places his final weeks at the same shelter he had tried to leave."
+      },
+      {
+        "prompt": "What idea interests Krakauer in the marked copy of Doctor Zhivago?",
+        "options": [
+          "Happiness may depend on sharing life with others.",
+          "A person must discard every book to live freely.",
+          "A single trip can erase an entire family history."
+        ],
+        "answer": 0,
+        "why": "Chris's note gives Krakauer reason to reconsider how permanent Chris intended his solitude to be."
+      },
+      {
+        "prompt": "Which detail comes directly from Chris rather than from a later investigator?",
+        "options": [
+          "The coroner's finding",
+          "Chemical analysis of wild seeds",
+          "The farewell message he left behind"
+        ],
+        "answer": 2,
+        "why": "The farewell is a primary source that Chris created. The medical and scientific interpretations came later."
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Epilogue",
+    "place": "Bus 142, Alaska",
+    "time": "Summer 1993",
+    "scene": "bus",
+    "intro": "Walt and Billie fly to the bus with Krakauer. For years they had wondered where their son might be. Now they can stand in one place where they know he stood.",
+    "clues": [
+      {
+        "name": "A familiar spoon",
+        "icon": "spoon",
+        "tag": "Household memory",
+        "text": "Billie recognizes a patterned spoon from the family's Annandale home. Among the objects inside the bus is something she remembers from their kitchen."
+      },
+      {
+        "name": "The brass plaque",
+        "icon": "plaque",
+        "tag": "A father's memorial",
+        "text": "Walt installs a small memorial inside the doorway. Seeing the setting helps him understand a little more of its appeal to his son."
+      },
+      {
+        "name": "Billie's suitcase",
+        "icon": "bag",
+        "tag": "Care for strangers",
+        "text": "Billie leaves supplies, a childhood Bible, and a message asking future visitors to call their parents. The gesture reaches beyond her own family to someone she may never meet."
+      }
+    ],
+    "challenge": {
+      "prompt": "Which two objects connect the family's past to a future traveler?",
+      "options": [
+        "The survey basket and the radio report",
+        "The spoon from home and the suitcase Billie leaves",
+        "The climbing tent and the grain elevator form"
+      ],
+      "answer": 1,
+      "why": "The spoon traveled with Chris from an earlier life. Billie places the suitcase there for whoever might come after him."
+    },
+    "questions": [
+      {
+        "prompt": "Who accompanies Walt and Billie on the helicopter visit?",
+        "options": ["Jim Gallien", "Wayne Westerberg", "Jon Krakauer"],
+        "answer": 2,
+        "why": "The author witnesses the visit and records the parents' responses to the site."
+      },
+      {
+        "prompt": "Why does Billie ask a future visitor to phone home?",
+        "options": [
+          "She understands what silence can cost a waiting family.",
+          "She needs someone to identify the patterned spoon.",
+          "She wants visitors to arrange another helicopter ride."
+        ],
+        "answer": 0,
+        "why": "The request turns her experience of waiting into a small act of care for strangers."
+      },
+      {
+        "prompt": "What changes when the book's final visit follows the parents?",
+        "options": [
+          "The trip becomes a test of who could survive longest.",
+          "The reader sees the place through the lives that continue afterward.",
+          "The visit establishes the exact cause of Chris's decline."
+        ],
+        "answer": 1,
+        "why": "Walt and Billie bring recognition, grief, and love to a site the reader has seen through investigators and travelers."
+      }
+    ]
+  }
+]
